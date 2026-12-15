@@ -140,7 +140,7 @@
   }
 
   // Written-on-scroll text.
-  // Headings are typed character by character behind a lime caret; body copy
+  // Headings are typed character by character behind a cobalt caret; body copy
   // rises in word by word. Each block runs once, when it scrolls into view.
   const TYPE_SEL = ".hero__title, .display, .manifesto__statement, .closing__title, .eyebrow, .section-id";
   const WORD_SEL = ".hero__lede, .capabilities__intro, .services__intro, .work__intro, .method__text > p, .principles p, .case p, .tile p, .step p";

@@ -1,10 +1,10 @@
 # Kalaread Consulting — website
 
-Static, dependency-free homepage for Kalaread Consulting, the new cybersecurity company. Plain HTML, CSS and JavaScript: no build step.
+Static, dependency-free homepage for Kalaread Consulting, built on the locked **Verdict** visual system (*Swiss Clinical Verification Instrument*, locked 08/12/2026). Plain HTML, CSS and JavaScript: no build step.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder with any static server, for example:
+Open `index.html` in a browser, or serve the folder with any static server:
 
 ```sh
 npx serve .
@@ -12,32 +12,33 @@ npx serve .
 
 ## Deploy
 
-Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), Netlify, Cloudflare Pages or any static host.
+Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put Cloudflare (or equivalent) in front of the custom domain to set HSTS, CSP and security headers.
 
 ## Structure
 
 | Path | What it is |
 |---|---|
-| `index.html` | The homepage: hero, approach, capabilities, method, work & research, contact |
-| `assets/css/style.css` | All styles. Colours and fonts are tokens at the top (`:root`) |
-| `assets/js/main.js` | Scroll reveals, typing effects, navigation state, active method step |
-| `assets/img/mark.svg` | Favicon / mark |
+| `index.html` | Homepage: hero, approach, capabilities, 17 services, outside-in method, work & research, contact |
+| `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
+| `assets/js/main.js` | Scroll reveals, typing effects, navigation state, interactive method diagram |
+| `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups |
+| `favicon.*`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest` | Complete official favicon & PWA icon kit |
 
-## Design system
+## Design system (Verdict v1.1)
 
-- **Palette:** `#090A0A` background, `#141515` / `#1C1D1D` surfaces, `#F2F2EF` text, `#929592` secondary text, `#EDEDE8` light sections, `#D6E34A` accent (signals only).
-- **Type:** Geist for text, Geist Mono for labels, metadata and section numbers (Google Fonts).
-- **Motion:** reveals on scroll, slow hero drift, one parallax band. Everything is disabled under `prefers-reduced-motion`.
+- **Palette:** Optical White `#FFFFFF` (45%), Technical Grid `#F5F6F8` (20%), Hairline Rule `#DCE0E8`, Carbon Ink `#0B0E14` (20%), Cool Graphite `#525A69`, Official Verification Cobalt `#1D4BFD` (5% on light; `#7CA0FF` on dark), Pass Emerald `#0E8A5F` (1% binary verified/pass status).
+- **Type:** *Switzer* (500/600 display, tabular numerals), *Inter* (400–700 body), *Source Code Pro* (400/600 service codes, CVEs and telemetry).
+- **Motion:** reveals on scroll, slow hero drift, interactive outside-in method diagram. Everything is disabled under `prefers-reduced-motion`.
 
-## Before going live
+## Before January 2027 launch
 
-- [ ] **Name.** "Kalaread Consulting" is the chosen name (changed from Durendal Labs on 01/12/2026). Before announcing it or filing the trademark, check prior rights in the EU and Italy (EUIPO, WIPO Global Brand Database, Italian business register) and confirm the domains.
-- [x] **Contact.** The closing link (`data-contact` in `index.html`) opens the booking page at cal.com/kalaread-consulting in a new tab.
-- [ ] **Case studies.** The work section shows only public research and environment profiles. Client cases can be added only with the client's written consent, anonymised, without prices, contract values or architecture details.
-- [ ] **Imagery.** Photos are hot-linked from Unsplash (Unsplash License, free for commercial use). Replace them with self-hosted or commissioned photography before launch; see the list below.
-- [ ] **Facts.** The 48-hour External Perimeter Test and CVE-2025-49618 are the only specific claims on the page. No prices are shown on the site. Keep any new figure verifiable.
+- [x] **Name & Brand.** Final name locked as **Kalaread Consulting** (08/12/2026); Verdict Brand Guidelines v1.1 and Official Botanical-Node K logo kit applied.
+- [x] **Contact.** The closing link (`data-contact` in `index.html`) opens `cal.com/kalaread-consulting` in a new tab. Add qualifying questions + UTM before launch.
+- [ ] **Case studies.** Work section shows public research (`CVE-2025-49618`) and environment profiles. Client cases require explicit written consent, anonymised, without contract values or architecture details.
+- [ ] **Imagery.** Replace hot-linked Unsplash photos below with self-hosted, EXIF-stripped WebP/AVIF assets and real partner portraits before launch.
+- [ ] **Facts.** The 48-hour External Perimeter Test and `CVE-2025-49618` are the only specific claims on the page. Keep any new figure verifiable.
 
-## Image credits (Unsplash)
+## Image credits (Unsplash — temporary pre-launch)
 
 | Section | Photo ID |
 |---|---|
@@ -50,24 +51,6 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 | Work, large organisations: switch ports | `photo-1682559736721-c2e77ff4c650` |
 | Contact, Earth at night from orbit | `photo-1451187580459-43490279c0fa` |
 
-All images are shown in greyscale through CSS filters; the originals are untouched.
+## Official Logo
 
-## Logo
-
-Mark: **Cut K**, a solid geometric K split by one diagonal cut (48-unit grid, the gap is a real mask so it works on any background).
-
-| File | Use |
-|---|---|
-| `assets/img/logo/kalaread-mark-light.svg` | Mark on dark backgrounds |
-| `assets/img/logo/kalaread-mark-dark.svg` | Mark on light backgrounds |
-| `assets/img/logo/kalaread-lockup-light.svg` | Mark + name, dark backgrounds |
-| `assets/img/logo/kalaread-lockup-dark.svg` | Mark + name, light backgrounds |
-| `assets/img/mark.svg` | Favicon |
-| `assets/img/logo/png/kalaread-avatar-dark.png` / `-light.png` | Profile pictures (1024 px, safe for round crops) |
-| `assets/img/logo/png/kalaread-mark-dark.png` / `-light.png` | Mark, transparent, with margins (1024 px) |
-| `assets/img/logo/png/kalaread-lockup-dark.png` / `-light.png` | Mark + name, transparent (2560×560) |
-| `assets/img/logo/png/kalaread-lockup-on-dark.png` / `-on-light.png` | Mark + name on a solid background (2560×560) |
-
-The SVG marks are drawn edge to edge; use the PNGs, which carry margins, wherever an app crops or rounds the image.
-
-The lockups set the name in Geist as live text; convert it to outlines in a vector editor before sending to print. The mark has not been checked against existing trademarks.
+Mark: **Botanical-Node K** — white branching-node K on an official `#1D4BFD` square tile (`1240×1240`, corner radius `47`), plus inverse, monochrome and standalone marks in `assets/img/logo/`. Full high-res PNG exports (512–2048 px) and Brand Guidelines v1.1 live in Google Drive (`Kalaread / Brand & Assets`).
