@@ -81,8 +81,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .btn--primary { background: var(--accent); color: #FFFFFF; }
 .btn--primary:hover { background: var(--accent-hover); }
 
-.btn--ghost { border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-weight: 400; }
-.btn--ghost:hover { border-color: rgba(255, 255, 255, 0.56); background: rgba(255, 255, 255, 0.05); }
+.btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(11, 14, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-weight: 400;
+}
+.btn--ghost:hover { border-color: rgba(255, 255, 255, 0.56); background: rgba(255, 255, 255, 0.08); }
 
 .btn--ghost-light { border: 1px solid #C7CDD9; color: var(--ink); font-weight: 400; }
 .btn--ghost-light:hover { border-color: var(--ink); background: var(--paper); }
@@ -131,6 +138,10 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   object-position: right center;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
+}
+.hero .bg-full {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
 }
 .bg-right {
   position: absolute;
@@ -503,6 +514,30 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .m-page h4 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
 .m-page p { font-size: 14px; line-height: 1.5; color: var(--text); }
 .modal__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 13.5px; color: var(--muted); }
+
+/* --- Architectural Ambient Vector Animations --- */
+@keyframes svgOrbitCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes svgPingOut { 0% { transform: scale(1); opacity: 0.65; } 100% { transform: scale(2.8); opacity: 0; } }
+@keyframes archSignalFlow { 0% { stroke-dashoffset: 18; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 0.9; } 100% { stroke-dashoffset: -118; opacity: 0; } }
+@keyframes archDashDrift { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+
+.svg-orbit-slow { transform-origin: 350px 300px; animation: svgOrbitCW 64s linear infinite; }
+.svg-ping--blue { transform-origin: 88px 188px; animation: svgPingOut 4.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.svg-ping--green { transform-origin: 595px 122px; animation: svgPingOut 4.8s cubic-bezier(0.16, 1, 0.3, 1) -2s infinite; }
+
+.arch-signal { stroke-dasharray: 16 120; animation: archSignalFlow 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.arch-dash-flow { animation: archDashDrift 16s linear infinite; }
+.arch-orbit-door { transform-origin: 162px 180px; animation: svgOrbitCW 52s linear infinite; }
+.arch-ping-door { transform-origin: 162px 180px; animation: svgPingOut 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-orbit-slow, .svg-ping--blue, .svg-ping--green,
+  .arch-signal, .arch-dash-flow, .arch-orbit-door, .arch-ping-door {
+    animation: none !important;
+  }
+  .svg-ping--blue, .svg-ping--green, .arch-ping-door, .arch-signal { opacity: 0 !important; }
+  .hero .bg-full { transform: none !important; }
+}
 
 /* --- Responsive --- */
 @media (max-width: 980px) {

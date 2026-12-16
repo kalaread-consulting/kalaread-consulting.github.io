@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" fill="none">
+<style>
+  @keyframes mtxPulse { 0% { stroke-dashoffset: 24; opacity: 0; } 18% { opacity: 0.95; } 82% { opacity: 0.85; } 100% { stroke-dashoffset: -124; opacity: 0; } }
+  @keyframes mtxLock { 0%, 100% { transform: scale(1); opacity: 0.72; } 50% { transform: scale(1.16); opacity: 1; } }
+  .mtx-trace { stroke-dasharray: 22 128; animation: mtxPulse 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .mtx-reticle { transform-origin: 644px 250px; animation: mtxLock 3.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .mtx-trace { opacity: 0 !important; } }
+</style>
 <defs><radialGradient id="g06-dark" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#1D4BFD" stop-opacity="0.28"/><stop offset="100%" stop-color="#1D4BFD" stop-opacity="0"/></radialGradient></defs>
 <line x1="440" y1="64" x2="440" y2="436" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 <line x1="508" y1="64" x2="508" y2="436" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
@@ -16,6 +23,7 @@
 <line x1="440" y1="374" x2="916" y2="374" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 <line x1="440" y1="436" x2="916" y2="436" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 <polyline points="508,126 576,188 644,250 780,312 848,188" stroke="rgba(255,255,255,0.17)" stroke-width="1.2"/>
+<polyline class="mtx-trace" pathLength="100" points="508,126 576,188 644,250 780,312 848,188" stroke="#7CA0FF" stroke-width="2" stroke-linecap="round"/>
 <line x1="576" y1="188" x2="644" y2="250" stroke="#1D4BFD" stroke-width="1.6"/>
 <line x1="436.5" y1="64" x2="443.5" y2="64" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <line x1="440" y1="60.5" x2="440" y2="67.5" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
@@ -41,11 +49,13 @@
 <line x1="640.5" y1="126" x2="647.5" y2="126" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <line x1="644" y1="122.5" x2="644" y2="129.5" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <circle cx="644" cy="250" r="54" fill="url(#g06-dark)"/>
-<rect x="622" y="228" width="44" height="44" stroke="#1D4BFD" stroke-width="1.2" stroke-opacity="0.72"/>
-<line x1="610" y1="250" x2="622" y2="250" stroke="#1D4BFD" stroke-width="1.2"/>
-<line x1="666" y1="250" x2="678" y2="250" stroke="#1D4BFD" stroke-width="1.2"/>
-<line x1="644" y1="216" x2="644" y2="228" stroke="#1D4BFD" stroke-width="1.2"/>
-<line x1="644" y1="272" x2="644" y2="284" stroke="#1D4BFD" stroke-width="1.2"/>
+<g class="mtx-reticle">
+  <rect x="622" y="228" width="44" height="44" stroke="#1D4BFD" stroke-width="1.2" stroke-opacity="0.72"/>
+  <line x1="610" y1="250" x2="622" y2="250" stroke="#1D4BFD" stroke-width="1.2"/>
+  <line x1="666" y1="250" x2="678" y2="250" stroke="#1D4BFD" stroke-width="1.2"/>
+  <line x1="644" y1="216" x2="644" y2="228" stroke="#1D4BFD" stroke-width="1.2"/>
+  <line x1="644" y1="272" x2="644" y2="284" stroke="#1D4BFD" stroke-width="1.2"/>
+</g>
 <circle cx="644" cy="250" r="5.5" fill="#1D4BFD"/>
 <line x1="640.5" y1="374" x2="647.5" y2="374" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <line x1="644" y1="370.5" x2="644" y2="377.5" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>

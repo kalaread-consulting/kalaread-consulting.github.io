@@ -127,4 +127,37 @@
       if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
   }
+
+  // 6. Subtle damped desktop parallax on Hero K-Branch background
+  var heroSection = document.querySelector('.hero');
+  var heroBg = document.querySelector('[data-parallax-bg]');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (heroSection && heroBg && !reduceMotion && finePointer) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0;
+    function step() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      heroBg.style.setProperty('--px', cx.toFixed(2) + 'px');
+      heroBg.style.setProperty('--py', cy.toFixed(2) + 'px');
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        rafId = 0;
+      }
+    }
+    heroSection.addEventListener('pointermove', function (e) {
+      var rect = heroSection.getBoundingClientRect();
+      var nx = (e.clientX - rect.left) / rect.width - 0.5;
+      var ny = (e.clientY - rect.top) / rect.height - 0.5;
+      tx = nx * -16;
+      ty = ny * -10;
+      if (!rafId) rafId = window.requestAnimationFrame(step);
+    });
+    heroSection.addEventListener('pointerleave', function () {
+      tx = 0;
+      ty = 0;
+      if (!rafId) rafId = window.requestAnimationFrame(step);
+    });
+  }
 })();

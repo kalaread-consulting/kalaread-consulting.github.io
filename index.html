@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
 
   <!-- 00 · HERO (FULL-BLEED OBSIDIAN + K-BRANCH CANOPY DARK) -->
   <section class="hero dark" aria-labelledby="hero-title">
-    <img class="bg-full" src="assets/img/graphics/k-branch-canopy-dark.svg" alt="" aria-hidden="true">
+    <img class="bg-full" data-parallax-bg src="assets/img/graphics/k-branch-canopy-dark.svg?v=2" alt="" aria-hidden="true">
     <div class="container hero__inner">
       <div class="hero__copy">
         <h1 id="hero-title">See what is exposed.<br><span class="hl">Prove what is protected.</span></h1>
@@ -99,7 +99,7 @@
               <line x1="140" y1="0" x2="140" y2="600"/><line x1="350" y1="0" x2="350" y2="600"/><line x1="560" y1="0" x2="560" y2="600"/>
               <line x1="0" y1="150" x2="700" y2="150"/><line x1="0" y1="300" x2="700" y2="300"/><line x1="0" y1="450" x2="700" y2="450"/>
             </g>
-            <circle cx="350" cy="300" r="245" stroke="rgba(124,160,255,0.14)" stroke-width="1" stroke-dasharray="3 7" fill="none"/>
+            <circle class="svg-orbit-slow" cx="350" cy="300" r="245" stroke="rgba(124,160,255,0.16)" stroke-width="1" stroke-dasharray="3 7" fill="none"/>
             <circle cx="350" cy="300" r="175" stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="none"/>
 
             <g transform="translate(285 68)">
@@ -143,9 +143,11 @@
               <text x="44" y="356" font-family="Switzer, Inter, sans-serif" font-size="11.5" fill="#1D4BFD">and issue updated attestation.</text>
             </g>
 
+            <circle class="svg-ping svg-ping--blue" cx="88" cy="188" r="14" stroke="#1D4BFD" stroke-width="1.2" fill="none"/>
             <circle cx="88" cy="188" r="14" stroke="#1D4BFD" stroke-width="1.2" fill="none"/>
             <circle cx="88" cy="188" r="4.5" fill="#1D4BFD"/>
             <line x1="28" y1="188" x2="74" y2="188" stroke="#7CA0FF" stroke-width="1"/>
+            <circle class="svg-ping svg-ping--green" cx="595" cy="122" r="12" stroke="#34D399" stroke-width="1.2" fill="none"/>
             <circle cx="595" cy="122" r="12" stroke="#34D399" stroke-width="1.2" fill="none"/>
             <circle cx="595" cy="122" r="4" fill="#34D399"/>
           </svg>
@@ -194,13 +196,15 @@
             <line x1="0" y1="180" x2="1296" y2="180"/>
           </g>
 
-          <path d="M162 180 L486 180 L810 180 L1134 180" stroke="url(#sigLine)" stroke-width="2" fill="none"/>
+          <path d="M162 180 L486 180 L810 180 L1134 180" stroke="url(#sigLine)" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+          <path class="arch-signal" pathLength="100" d="M162 180 L1134 180" stroke="url(#sigLine)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <path class="arch-branch" data-branch="watch" d="M486 180 L640 86 L810 86 M486 180 L640 274 L810 274" stroke="rgba(124,160,255,0.34)" stroke-width="1.2" fill="none"/>
-          <path class="arch-branch" data-branch="prove" d="M810 180 L970 96 L1134 96 M810 180 L970 264 L1134 264" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="4 6" fill="none"/>
+          <path class="arch-branch arch-dash-flow" data-branch="prove" d="M810 180 L970 96 L1134 96 M810 180 L970 264 L1134 264" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" stroke-dasharray="4 6" fill="none"/>
 
           <g class="arch-node" data-node="door">
+            <circle class="arch-ping-door" cx="162" cy="180" r="22" stroke="#1D4BFD" stroke-width="1.4" fill="none"/>
             <circle cx="162" cy="180" r="68" stroke="#1D4BFD" stroke-opacity="0.32" stroke-width="1.2" fill="none"/>
-            <circle cx="162" cy="180" r="102" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 6" fill="none"/>
+            <circle class="arch-orbit-door" cx="162" cy="180" r="102" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 6" fill="none"/>
             <circle cx="162" cy="180" r="22" fill="#0B0E14" stroke="#1D4BFD" stroke-width="2.5"/>
             <circle cx="162" cy="180" r="8" fill="#1D4BFD"/>
             <text x="162" y="316" text-anchor="middle" font-family="Switzer, Inter, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF">00 · External Test 48h</text>
@@ -316,7 +320,7 @@
 
       <div class="proof-matrix">
         <article class="pcell">
-          <img class="art" src="assets/img/graphics/02-radar-sweep.svg" alt="" aria-hidden="true" loading="lazy">
+          <img class="art" src="assets/img/graphics/02-radar-sweep.svg?v=2" alt="" aria-hidden="true" loading="lazy">
           <div>
             <div class="tag">Public Advisory · NIST NVD</div>
             <h3>CVE-2025-49618</h3>
@@ -326,7 +330,7 @@
         </article>
 
         <article class="pcell">
-          <img class="art" src="assets/img/graphics/07-asset-ontology.svg" alt="" aria-hidden="true" loading="lazy">
+          <img class="art" src="assets/img/graphics/07-asset-ontology.svg?v=2" alt="" aria-hidden="true" loading="lazy">
           <div>
             <div class="tag">Adversarial Verification</div>
             <h3>Anthropic Cyber Verification</h3>
@@ -336,7 +340,7 @@
         </article>
 
         <article class="pcell">
-          <img class="art" src="assets/img/graphics/08-signal-wave.svg" alt="" aria-hidden="true" loading="lazy">
+          <img class="art" src="assets/img/graphics/08-signal-wave.svg?v=2" alt="" aria-hidden="true" loading="lazy">
           <div>
             <div class="tag">In-House Lab</div>
             <h3>pentagiSLM</h3>
@@ -346,7 +350,7 @@
         </article>
 
         <article class="pcell">
-          <img class="art" src="assets/img/graphics/06-exposure-matrix.svg" alt="" aria-hidden="true" loading="lazy">
+          <img class="art" src="assets/img/graphics/06-exposure-matrix.svg?v=2" alt="" aria-hidden="true" loading="lazy">
           <div>
             <div class="tag">Deliverable Preview</div>
             <h3>Redacted 48h Sample</h3>
@@ -360,7 +364,7 @@
 
   <!-- 05 · ZERO-CONFLICT PARTNERS (OPTICAL WHITE + K-BRANCH EDGE LIGHT) -->
   <section class="partners" id="partners" aria-labelledby="partners-title">
-    <img class="bg-right" src="assets/img/graphics/k-branch-edge-light.svg" alt="" aria-hidden="true" loading="lazy">
+    <img class="bg-right" src="assets/img/graphics/k-branch-edge-light.svg?v=2" alt="" aria-hidden="true" loading="lazy">
     <div class="container partners__inner">
       <div class="sec-bar"><span>05 / Zero-Conflict Partners</span><span>MSPs · ISO/DPO Advisors · Brokers</span></div>
 
@@ -382,7 +386,7 @@
 
   <!-- 06 · CLOSING CTA + FOOTER (FULL-BLEED OBSIDIAN + K-BRANCH CANOPY DARK) -->
   <section class="closing dark" id="contact" aria-labelledby="closing-title">
-    <img class="bg-full" src="assets/img/graphics/k-branch-canopy-dark.svg" alt="" aria-hidden="true" loading="lazy">
+    <img class="bg-full" src="assets/img/graphics/k-branch-canopy-dark.svg?v=2" alt="" aria-hidden="true" loading="lazy">
     <div class="container closing__inner">
       <div class="cta-row">
         <div>
@@ -437,6 +441,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>

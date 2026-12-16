@@ -1,13 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" fill="none">
+<style>
+  @keyframes radarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes radarPing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.8); opacity: 0; } }
+  .radar-beam { transform-origin: 690px 260px; animation: radarSweep 16s linear infinite; }
+  .radar-ping-blue { transform-origin: 513.3px 158px; animation: radarPing 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .radar-ping-green { transform-origin: 593.8px 163.8px; animation: radarPing 4.4s cubic-bezier(0.16, 1, 0.3, 1) -1.6s infinite; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .radar-ping-blue, .radar-ping-green { opacity: 0 !important; } }
+</style>
 <defs>
   <linearGradient id="sweep-dark" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#1D4BFD" stop-opacity="0.26"/>
+    <stop offset="0%" stop-color="#1D4BFD" stop-opacity="0.28"/>
     <stop offset="100%" stop-color="#1D4BFD" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="g02-dark" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#1D4BFD" stop-opacity="0.28"/><stop offset="100%" stop-color="#1D4BFD" stop-opacity="0"/></radialGradient>
 </defs>
-<path d="M 690.0 260.0 L 374.8 132.6 A 340 340 0 0 1 619.3 -72.6 Z" fill="url(#sweep-dark)"/>
-<line x1="690.0" y1="260.0" x2="374.8" y2="132.6" stroke="#7CA0FF" stroke-width="1.4" stroke-opacity="0.85"/>
+<g class="radar-beam">
+  <path d="M 690.0 260.0 L 374.8 132.6 A 340 340 0 0 1 619.3 -72.6 Z" fill="url(#sweep-dark)"/>
+  <line x1="690.0" y1="260.0" x2="374.8" y2="132.6" stroke="#7CA0FF" stroke-width="1.4" stroke-opacity="0.85"/>
+</g>
 <circle cx="690.0" cy="260.0" r="68" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 <circle cx="690.0" cy="260.0" r="136" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="2 6"/>
 <circle cx="690.0" cy="260.0" r="204" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
@@ -115,9 +125,11 @@
 <line x1="425.4" y1="316.2" x2="422.5" y2="316.9" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <line x1="422.1" y1="297.6" x2="419.2" y2="298.1" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
 <line x1="420.2" y1="278.9" x2="417.2" y2="279.1" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<circle class="radar-ping-green" cx="593.8" cy="163.8" r="9" stroke="#34D399" stroke-width="1.2"/>
 <circle cx="593.8" cy="163.8" r="9" stroke="#34D399" stroke-width="1" stroke-opacity="0.6"/>
 <circle cx="593.8" cy="163.8" r="3.2" fill="#34D399"/>
 <circle cx="513.3" cy="158.0" r="38" fill="url(#g02-dark)"/>
+<circle class="radar-ping-blue" cx="513.3" cy="158.0" r="14" stroke="#1D4BFD" stroke-width="1.4"/>
 <circle cx="513.3" cy="158.0" r="14" stroke="#1D4BFD" stroke-width="1.2" stroke-opacity="0.8"/>
 <circle cx="513.3" cy="158.0" r="5" fill="#1D4BFD"/>
 <line x1="489.3" y1="158.0" x2="497.3" y2="158.0" stroke="#7CA0FF" stroke-width="1"/>
