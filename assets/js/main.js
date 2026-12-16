@@ -1,4 +1,4 @@
-/* Kalaread Consulting — Verdict v1.2 Interactive Logic (Pure Client-Side, Zero Tracking) */
+/* Kalaread Consulting · Verdict v1.2 Interactive Logic (Pure Client-Side, Zero Tracking) */
 (function () {
   'use strict';
 

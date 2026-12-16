@@ -1,4 +1,4 @@
-# Kalaread Consulting — website
+# Kalaread Consulting · Website
 
 Static, dependency-free homepage for Kalaread Consulting, built on the locked **Verdict** visual system (*Swiss Clinical Verification Instrument*, locked 08/12/2026). Plain HTML, CSS and JavaScript: no build step.
 
@@ -38,7 +38,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 - [ ] **Imagery.** Replace hot-linked Unsplash photos below with self-hosted, EXIF-stripped WebP/AVIF assets and real partner portraits before launch.
 - [ ] **Facts.** The 48-hour External Perimeter Test and `CVE-2025-49618` are the only specific claims on the page. Keep any new figure verifiable.
 
-## Image credits (Unsplash — temporary pre-launch)
+## Graphics (Proprietary K-Branch & Vector Topology SVGs)
 
 | Section | Photo ID |
 |---|---|
@@ -53,4 +53,4 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 
 ## Official Logo
 
-Mark: **Botanical-Node K** — white branching-node K on an official `#1D4BFD` square tile (`1240×1240`, corner radius `47`), plus inverse, monochrome and standalone marks in `assets/img/logo/`. Full high-res PNG exports (512–2048 px) and Brand Guidelines v1.1 live in Google Drive (`Kalaread / Brand & Assets`).
+Mark: **Botanical-Node K**, white branching-node K on an official `#1D4BFD` square tile (`1240×1240`, corner radius `47`), plus inverse, monochrome and standalone marks in `assets/img/logo/`. Full high-res PNG exports (512–2048 px) and Brand Guidelines v1.2 live in Google Drive (`Kalaread / Brand & Assets`).
