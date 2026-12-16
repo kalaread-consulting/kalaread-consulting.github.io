@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" fill="none">
+<defs><radialGradient id="g07-dark" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#1D4BFD" stop-opacity="0.28"/><stop offset="100%" stop-color="#1D4BFD" stop-opacity="0"/></radialGradient></defs>
+<polygon points="395,250 510,150 825,130 890,250 835,365 510,350" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="670" y1="250" x2="510" y2="150" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="670" y1="250" x2="510" y2="350" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="670" y1="250" x2="825" y2="130" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="670" y1="250" x2="835" y2="365" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="510" y1="150" x2="825" y2="130" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="510" y1="350" x2="835" y2="365" stroke="rgba(255,255,255,0.17)" stroke-width="1"/>
+<line x1="510" y1="150" x2="395" y2="250" stroke="#7CA0FF" stroke-width="1.3" stroke-opacity="0.72"/>
+<line x1="510" y1="350" x2="395" y2="250" stroke="#7CA0FF" stroke-width="1.3" stroke-opacity="0.72"/>
+<line x1="670" y1="250" x2="395" y2="250" stroke="#7CA0FF" stroke-width="1.3" stroke-opacity="0.72"/>
+<circle cx="395" cy="250" r="48" fill="url(#g07-dark)"/>
+<circle cx="395" cy="250" r="18" stroke="#1D4BFD" stroke-width="1.2" stroke-opacity="0.78"/>
+<circle cx="510" cy="150" r="4.2" fill="#0B0E14" stroke="rgba(255,255,255,0.44)" stroke-width="1.3"/>
+<text x="510" y="134" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="rgba(255,255,255,0.36)">dns</text>
+<circle cx="510" cy="350" r="4.2" fill="#0B0E14" stroke="rgba(255,255,255,0.44)" stroke-width="1.3"/>
+<text x="510" y="334" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="rgba(255,255,255,0.36)">cdn</text>
+<circle cx="670" cy="250" r="6" fill="#FFFFFF"/>
+<circle cx="670" cy="250" r="16" stroke="rgba(255,255,255,0.44)" stroke-width="1"/>
+<text x="670" y="234" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="rgba(255,255,255,0.36)">core</text>
+<circle cx="825" cy="130" r="4.2" fill="#0B0E14" stroke="rgba(255,255,255,0.44)" stroke-width="1.3"/>
+<text x="825" y="114" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="rgba(255,255,255,0.36)">app</text>
+<circle cx="835" cy="365" r="4.2" fill="#0B0E14" stroke="rgba(255,255,255,0.44)" stroke-width="1.3"/>
+<text x="835" y="349" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="rgba(255,255,255,0.36)">vpn</text>
+<circle cx="395" cy="250" r="5.5" fill="#1D4BFD"/>
+<text x="395" y="224" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="10.5" fill="#7CA0FF">ext</text>
+</svg>

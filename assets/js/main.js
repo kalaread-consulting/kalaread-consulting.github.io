@@ -1,251 +1,130 @@
-// Kalaread Consulting — restrained interaction layer.
-// Scroll reveals, solid nav on scroll, active method step. No dependencies.
-(() => {
-  const doc = document.documentElement;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Kalaread Consulting — Verdict v1.2 Interactive Logic (Pure Client-Side, Zero Tracking) */
+(function () {
+  'use strict';
 
-  // Footer year
-  const year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Navigation becomes solid once the hero is left behind
-  const nav = document.querySelector("[data-nav]");
-  const onScroll = () => nav && nav.classList.toggle("is-solid", window.scrollY > 40);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  // Reveals
-  const targets = document.querySelectorAll(".reveal, .diagram");
-  if (reduce || !("IntersectionObserver" in window)) {
-    targets.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    targets.forEach((el) => io.observe(el));
+  // 1. Dynamic copyright year
+  var yearEl = document.querySelector('[data-year]');
+  if (yearEl) {
+    var y = new Date().getFullYear();
+    if (y >= 2026) yearEl.textContent = String(y);
   }
 
-  // Method: live diagram linked to the steps.
-  // A probe travels from outside to the core, pinging each layer it crosses, while the
-  // step being read (scroll centre, hover or focus) lights the layers it concerns.
-  const steps = [...document.querySelectorAll("[data-steps] .step")];
-  const diagram = document.querySelector("[data-diagram]");
-  if (diagram) {
-    const NS = "http://www.w3.org/2000/svg";
-    const names = ["PERIMETER", "IDENTITY", "NETWORK", "CLOUD", "CODE"];
-    const radii = [270, 220, 170, 120, 70];
-    const rings = [...diagram.querySelectorAll(".ring")];
-    const labels = [...diagram.querySelectorAll(".labels text")];
-    const probe = diagram.querySelector(".probe");
-    const packet = diagram.querySelector(".packet");
-    const pings = diagram.querySelector(".pings");
-    const halo = diagram.querySelector(".core-halo");
-    const readout = diagram.querySelector("[data-readout]");
-    const focus = diagram.querySelector("[data-focus]");
-
-    const light = (layers) => {
-      const set = new Set(layers === "core" ? [] : layers.split(" "));
-      rings.forEach((r) => r.classList.toggle("is-lit", set.has(r.dataset.layer)));
-      labels.forEach((l) => l.classList.toggle("is-lit", set.has(l.dataset.layer)));
-      halo.classList.toggle("is-pulsing", layers === "core" && !reduce);
-    };
-    const activate = (step) => {
-      steps.forEach((s) => s.classList.toggle("is-active", s === step));
-      light(step.dataset.layers);
-      const code = step.querySelector(".mono").textContent;
-      const title = step.querySelector("h3").textContent.toUpperCase();
-      const scope = step.dataset.layers === "core" ? "CORE"
-        : step.dataset.layers.split(" ").length === 5 ? "ALL LAYERS"
-        : step.dataset.layers.split(" ").map((n) => "L" + n).join("–").replace(/–L\d–/, "–");
-      focus.textContent = `${code} · ${title} · ${scope}`;
-    };
-
-    if ("IntersectionObserver" in window) {
-      const so = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) activate(entry.target); });
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      steps.forEach((s) => so.observe(s));
-    }
-    steps.forEach((s) => {
-      s.addEventListener("mouseenter", () => activate(s));
-      s.addEventListener("focus", () => activate(s));
+  // 2. Mobile navigation drawer
+  var toggle = document.querySelector('[data-nav-toggle]');
+  var menu = document.querySelector('[data-nav-menu]');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-
-    const len = probe.getTotalLength();
-    const place = (p) => { packet.setAttribute("cx", p.x); packet.setAttribute("cy", p.y); };
-
-    if (reduce) {
-      place(probe.getPointAtLength(len));
-      readout.textContent = "OUTSIDE → IN";
-    } else {
-      const ping = (r) => {
-        const c = document.createElementNS(NS, "circle");
-        c.setAttribute("cx", 300); c.setAttribute("cy", 300); c.setAttribute("r", r);
-        pings.appendChild(c);
-        setTimeout(() => c.remove(), 1200);
-      };
-      const TRAVEL = 4800, HOLD = 1400;
-      let start = null, crossed = -1, running = false, raf = 0;
-      const frame = (ts) => {
-        if (!running) return;
-        if (start === null) start = ts;
-        const t = ts - start;
-        const k = Math.min(t / TRAVEL, 1);
-        const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        const p = probe.getPointAtLength(eased * len);
-        place(p);
-        const d = Math.hypot(p.x - 300, p.y - 300);
-        const layer = radii.findIndex((r, i) => d <= r && (i === radii.length - 1 || d > radii[i + 1]));
-        if (layer > crossed) {
-          for (let i = crossed + 1; i <= layer; i++) ping(radii[i]);
-          crossed = layer;
-        }
-        readout.textContent = k >= 1 ? "CORE REACHED · REPORT"
-          : layer >= 0 ? `SCANNING L${layer} · ${names[layer]}` : "APPROACHING PERIMETER";
-        if (t >= TRAVEL + HOLD) { start = ts; crossed = -1; }
-        raf = requestAnimationFrame(frame);
-      };
-      // Animate only while the diagram is on screen
-      const vo = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting && !running) { running = true; start = null; raf = requestAnimationFrame(frame); }
-        if (!entry.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
-      });
-      vo.observe(diagram);
-    }
-  }
-
-  // Services grid: hover and keyboard focus reveal details through CSS.
-  // On touch screens (no hover) a tap opens one tile at a time.
-  const svcRoot = document.querySelector("[data-services]");
-  if (svcRoot) {
-    const tiles = [...svcRoot.querySelectorAll(".svc")];
-    const canHover = window.matchMedia("(hover: hover)").matches;
-    const close = () => tiles.forEach((t) => t.classList.remove("is-open"));
-    tiles.forEach((t) => {
-      t.addEventListener("click", () => {
-        if (canHover) return;
-        const open = t.classList.contains("is-open");
-        close();
-        if (!open) t.classList.add("is-open");
-      });
-      t.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { t.blur(); close(); }
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // Written-on-scroll text.
-  // Headings are typed character by character behind a cobalt caret; body copy
-  // rises in word by word. Each block runs once, when it scrolls into view.
-  const TYPE_SEL = ".hero__title, .display, .manifesto__statement, .closing__title, .eyebrow, .section-id";
-  const WORD_SEL = ".hero__lede, .capabilities__intro, .services__intro, .work__intro, .method__text > p, .principles p, .case p, .tile p, .step p";
+  // 3. Outside-In Architecture interactive track focus
+  var archStage = document.querySelector('[data-arch-diagram]');
+  var tracks = document.querySelectorAll('[data-track]');
+  if (archStage && tracks.length) {
+    tracks.forEach(function (card) {
+      var key = card.getAttribute('data-track');
+      var enter = function () { archStage.setAttribute('data-focus', key); };
+      var leave = function () { archStage.removeAttribute('data-focus'); };
+      card.addEventListener('mouseenter', enter);
+      card.addEventListener('mouseleave', leave);
+      card.addEventListener('focus', enter);
+      card.addEventListener('blur', leave);
+    });
+  }
 
-  // Wrap every character of an element's text nodes, keeping inner markup (em, br, spans).
-  const splitChars = (el) => {
-    const chars = [];
-    const walk = (node) => {
-      [...node.childNodes].forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const word = document.createElement("span");
-            word.className = "tw-word";
-            [...part].forEach((ch) => {
-              const s = document.createElement("span");
-              s.className = "tw-char";
-              s.textContent = ch;
-              word.appendChild(s);
-              chars.push(s);
-            });
-            frag.appendChild(word);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== "BR") {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-    return chars;
-  };
+  // 4. Interactive 90-Second Perimeter Self-Check (Client-Side Radial Gauge)
+  var checkRoot = document.querySelector('[data-self-check]');
+  if (checkRoot) {
+    var items = Array.prototype.slice.call(checkRoot.querySelectorAll('[data-check-item]'));
+    var arc = checkRoot.querySelector('[data-gauge-arc]');
+    var scoreEl = checkRoot.querySelector('[data-gauge-score]');
+    var statusEl = checkRoot.querySelector('[data-gauge-status]');
+    var noteEl = checkRoot.querySelector('[data-gauge-note]');
+    var resetBtn = checkRoot.querySelector('[data-check-reset]');
+    var circumference = 2 * Math.PI * 126; // r = 126
 
-  const splitWords = (el) => {
-    let i = 0;
-    const walk = (node) => {
-      [...node.childNodes].forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const w = document.createElement("span");
-            w.className = "wr-word";
-            w.textContent = part;
-            w.style.transitionDelay = `${Math.min(i++ * 22, 900)}ms`;
-            frag.appendChild(w);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== "BR") {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-  };
+    function renderScore() {
+      var checked = items.filter(function (el) {
+        return el.getAttribute('aria-pressed') === 'true';
+      }).length;
+      var total = items.length;
+      var gaps = total - checked;
+      var offset = circumference * (1 - checked / total);
 
-  const typeOut = (el, chars) => {
-    const caret = document.createElement("span");
-    caret.className = "tw-caret";
-    caret.setAttribute("aria-hidden", "true");
-    // The hero title is typed at a deliberate pace; other headings stay quick.
-    const step = el.matches(".hero__title") ? Math.max(40, 3400 / chars.length) : Math.max(9, Math.min(34, 1100 / Math.max(chars.length, 1)));
-    let i = 0;
-    const tick = () => {
-      if (i < chars.length) {
-        const c = chars[i++];
-        c.classList.add("on");
-        c.after(caret);
-        setTimeout(tick, step);
-      } else {
-        setTimeout(() => caret.classList.add("is-done"), 900);
-        setTimeout(() => caret.remove(), 1600);
+      if (arc) {
+        arc.style.strokeDasharray = circumference.toFixed(2);
+        arc.style.strokeDashoffset = offset.toFixed(2);
+        arc.style.stroke = checked >= 8 ? '#34D399' : '#1D4BFD';
       }
-    };
-    tick();
-  };
+      if (scoreEl) scoreEl.textContent = checked + ' / ' + total;
+      if (statusEl) {
+        if (checked === 0) {
+          statusEl.textContent = 'Click controls you can verify today';
+          statusEl.setAttribute('fill', '#7CA0FF');
+        } else if (checked >= 8) {
+          statusEl.textContent = gaps === 0 ? 'All 10 Controls Self-Verified' : gaps + ' Remaining Blind Spot' + (gaps > 1 ? 's' : '');
+          statusEl.setAttribute('fill', '#34D399');
+        } else {
+          statusEl.textContent = gaps + ' Unverified Blind Spots';
+          statusEl.setAttribute('fill', '#7CA0FF');
+        }
+      }
+      if (noteEl) {
+        if (checked === 0) {
+          noteEl.textContent = 'Check every item you can verify right now without guessing. Zero data leaves your device.';
+        } else if (checked <= 4) {
+          noteEl.textContent = 'High external blind-spot exposure. A 48-hour independent perimeter test gives you an exact fix order before an audit or incident.';
+        } else if (checked <= 7) {
+          noteEl.textContent = 'Scores under 8/10 typically hide forgotten hosts, DMARC gaps, or questionnaire blockers that surface during enterprise deals.';
+        } else {
+          noteEl.textContent = 'Strong internal baseline. An external 48-hour test validates your assumptions and produces a 1-page External Attestation for buyers.';
+        }
+      }
+    }
 
-  if (!reduce && "IntersectionObserver" in window) {
-    const typed = new Map();
-    document.querySelectorAll(TYPE_SEL).forEach((el) => {
-      const clone = el.cloneNode(true);
-      clone.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
-      el.setAttribute("aria-label", clone.textContent.replace(/\s+/g, " ").trim());
-      el.classList.add("tw-host");
-      typed.set(el, splitChars(el));
-    });
-    document.querySelectorAll(WORD_SEL).forEach((el) => {
-      el.classList.add("wr-host");
-      splitWords(el);
-    });
-    const wo = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        wo.unobserve(el);
-        if (typed.has(el)) typeOut(el, typed.get(el));
-        else el.classList.add("is-in");
+    items.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        renderScore();
       });
-    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
-    typed.forEach((_, el) => wo.observe(el));
-    document.querySelectorAll(".wr-host").forEach((el) => wo.observe(el));
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        items.forEach(function (btn) { btn.setAttribute('aria-pressed', 'false'); });
+        renderScore();
+      });
+    }
+
+    renderScore();
   }
 
-  doc.classList.remove("no-js");
+  // 5. Redacted 48h Report Structure Modal
+  var modal = document.getElementById('sample-modal');
+  if (modal) {
+    var openBtns = document.querySelectorAll('[data-open-sample]');
+    var closeBtns = modal.querySelectorAll('[data-close-sample]');
+    var openModal = function () {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    var closeModal = function () {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+    openBtns.forEach(function (b) { b.addEventListener('click', openModal); });
+    closeBtns.forEach(function (b) { b.addEventListener('click', closeModal); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  }
 })();
