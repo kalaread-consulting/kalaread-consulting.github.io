@@ -214,13 +214,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   flex-direction: column;
   gap: clamp(36px, 5vh, 52px);
 }
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-.hero__grid > *, .door-bento > *, .adetail > *, .gauge-split > *, .partner-cobalt__grid > * {
+.door-bento > *, .adetail > *, .gauge-split > *, .partner-cobalt__grid > * {
   min-width: 0;
 }
 
@@ -257,136 +251,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   line-height: 1.48;
   letter-spacing: -0.01em;
   color: var(--muted);
-  max-width: 520px;
+  max-width: 31.6em;
 }
 .hero .actions { margin-top: 28px; }
-
-/* Interactive Carbon Ink Telemetry Console */
-.console {
-  background: var(--dark);
-  color: #FFFFFF;
-  border-radius: 4px;
-  border: 1px solid rgba(11, 14, 20, 0.9);
-  box-shadow: 0 24px 48px -18px rgba(11, 14, 20, 0.22);
-  overflow: hidden;
-}
-.console__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--dark-border);
-  font-size: 12px;
-  font-weight: 500;
-}
-.console__title { color: rgba(255, 255, 255, 0.86); }
-.console__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--pass-dark);
-  font-size: 11.5px;
-}
-.console__badge .status-dot { background: var(--pass-dark); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16); }
-
-.console__tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-bottom: 1px solid var(--dark-border);
-  background: rgba(255, 255, 255, 0.02);
-}
-.ctab {
-  padding: 11px 10px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--muted-dark);
-  border-right: 1px solid var(--dark-border);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-.ctab:last-child { border-right: none; }
-.ctab:hover { color: #FFFFFF; }
-.ctab.is-active { background: rgba(29, 75, 253, 0.14); color: #FFFFFF; }
-
-.console__progress { height: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
-.console__progress span {
-  display: block;
-  height: 100%;
-  width: 33.333%;
-  background: var(--accent);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.console__body { padding: 20px 18px; min-height: 252px; }
-.cpanel[hidden] { display: none; }
-.cpanel__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.sev {
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 3px 8px;
-  border-radius: 2px;
-}
-.sev--high { background: rgba(29, 75, 253, 0.22); color: var(--accent-light); }
-.sev--pass { background: rgba(52, 211, 153, 0.15); color: var(--pass-dark); }
-.fix-time { font-size: 12px; color: var(--muted-dark); }
-
-/* Monospace strictly reserved for literal technical host/DNS targets */
-.cpanel__target {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: #FFFFFF;
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-border);
-  padding: 9px 12px;
-  border-radius: 2px;
-  margin-bottom: 12px;
-  overflow-x: auto;
-}
-.cpanel__desc {
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 16px;
-}
-.cpanel__bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.cbar__lbl {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted-dark);
-  margin-bottom: 5px;
-}
-.cbar__lbl strong { color: #FFFFFF; font-weight: 500; }
-.cbar__track { height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 1px; overflow: hidden; }
-.cbar__track span { display: block; height: 100%; border-radius: 1px; }
-
-.cpanel__action {
-  padding-top: 12px;
-  border-top: 1px solid var(--dark-border);
-  font-size: 12.5px;
-  line-height: 1.44;
-  color: rgba(255, 255, 255, 0.78);
-}
-.cpanel__action span { color: var(--accent-light); font-weight: 500; }
-
-.console__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  background: var(--dark-surface);
-  border-top: 1px solid var(--dark-border);
-  font-size: 12px;
-  color: var(--muted-dark);
-}
-.console__foot a { color: var(--accent-light); font-weight: 500; }
-.console__foot a:hover { color: #FFFFFF; }
 
 /* Signature Carbon Ink Verdict Dock (Hero Base) */
 .verdict-dock {
@@ -961,8 +828,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* --- Responsive --- */
 @media (max-width: 1024px) {
+  .hero .bg-full { object-position: 58% center; } /* keeps the artwork nodes off the text and buttons */
   .nav__status, .nav__divider { display: none; }
-  .hero__grid, .door-bento, .adetail, .gauge-split, .partner-cobalt__grid { grid-template-columns: 1fr; }
+  .door-bento, .adetail, .gauge-split, .partner-cobalt__grid { grid-template-columns: 1fr; }
   .verdict-dock, .arch-steps { grid-template-columns: repeat(2, 1fr); }
   .verdict-dock__cell:nth-child(2) { border-right: none; }
   .verdict-dock__cell:nth-child(1), .verdict-dock__cell:nth-child(2) { border-bottom: 1px solid var(--dark-border); }
@@ -994,9 +862,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 @media (max-width: 560px) {
   .hero .bg-full { opacity: 0.35; }
-  .console__head, .console__body, .console__foot { padding-left: 14px; padding-right: 14px; }
-  .ctab { font-size: 11.5px; padding: 10px 6px; }
-  .console__foot { flex-direction: column; align-items: flex-start; gap: 6px; }
   .verdict-dock, .arch-steps { grid-template-columns: 1fr; }
   .verdict-dock__cell { border-right: none; border-bottom: 1px solid var(--dark-border); }
   .verdict-dock__cell:last-child { border-bottom: none; }

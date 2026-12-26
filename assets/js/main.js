@@ -45,47 +45,7 @@
     });
   }
 
-  // 4. Hero Interactive 48h Perimeter Telemetry Console (Tabs + Calm Auto-Cycle)
-  var consoleRoot = document.querySelector('[data-console]');
-  if (consoleRoot) {
-    var cTabs = Array.prototype.slice.call(consoleRoot.querySelectorAll('[data-console-tab]'));
-    var cPanels = Array.prototype.slice.call(consoleRoot.querySelectorAll('[data-console-panel]'));
-    var cBar = consoleRoot.querySelector('[data-console-bar]');
-    var activeIdx = 0;
-    var userInteracted = false;
-
-    function selectConsole(idx) {
-      activeIdx = idx;
-      var key = cTabs[idx].getAttribute('data-console-tab');
-      cTabs.forEach(function (t, i) {
-        var on = i === idx;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      cPanels.forEach(function (p) {
-        var match = p.getAttribute('data-console-panel') === key;
-        p.classList.toggle('is-active', match);
-        p.hidden = !match;
-      });
-      if (cBar) cBar.style.transform = 'translateX(' + (idx * 100) + '%)';
-    }
-
-    cTabs.forEach(function (tab, idx) {
-      tab.addEventListener('click', function () {
-        userInteracted = true;
-        selectConsole(idx);
-      });
-    });
-
-    var reduceMotionPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotionPref && cTabs.length > 1) {
-      window.setInterval(function () {
-        if (!userInteracted) selectConsole((activeIdx + 1) % cTabs.length);
-      }, 6000);
-    }
-  }
-
-  // 5. Inline 3-Page Report Anatomy Inspector
+  // 4. Inline 3-Page Report Anatomy Inspector
   var riRoot = document.querySelector('[data-report-inspector]');
   if (riRoot) {
     var riTabs = Array.prototype.slice.call(riRoot.querySelectorAll('[data-report-tab]'));
@@ -107,7 +67,7 @@
     });
   }
 
-  // 6. Outside-In Architecture Interactive Progression Stepper
+  // 5. Outside-In Architecture Interactive Progression Stepper
   var archRoot = document.querySelector('[data-arch-stepper]');
   if (archRoot) {
     var aSteps = Array.prototype.slice.call(archRoot.querySelectorAll('[data-arch-step]'));
@@ -129,7 +89,7 @@
     });
   }
 
-  // 7. Interactive 90-Second Perimeter Readiness Instrument + Copy Summary
+  // 6. Interactive 90-Second Perimeter Readiness Instrument + Copy Summary
   var checkRoot = document.querySelector('[data-self-check]');
   if (checkRoot) {
     var items = Array.prototype.slice.call(checkRoot.querySelectorAll('[data-check-item]'));
@@ -220,7 +180,7 @@
     renderScore();
   }
 
-  // 8. Subtle damped desktop parallax on Hero Light K-Branch background
+  // 7. Subtle damped desktop parallax on Hero Light K-Branch background
   var heroSection = document.querySelector('.hero');
   var heroBg = document.querySelector('[data-parallax-bg]');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -65,110 +65,21 @@
 
 <main id="top">
 
-  <!-- 00 · OPTICAL WHITE SWISS VERDICT HERO + LIVE TELEMETRY CONSOLE -->
+  <!-- 00 · OPTICAL WHITE SWISS VERDICT HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <img class="bg-full" data-parallax-bg src="assets/img/graphics/k-branch-canopy-light.svg?v=3" alt="" aria-hidden="true">
     <div class="container hero__inner">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <div class="eyebrow">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>Independent Perimeter Verification · Europe</span>
-          </div>
-          <h1 id="hero-title">See what is exposed.<br><span class="hl">Prove what is protected.</span></h1>
-          <p class="subline">We look at your company from the internet and tell you what to fix first. Nothing to install, no disruptive tests, no hardware to buy.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
-            <a class="btn btn--outline" href="#self-check">90-Second Readiness Check ↓</a>
-          </div>
+      <div class="hero__copy">
+        <div class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span>Independent Perimeter Verification · Europe</span>
         </div>
-
-        <!-- INTERACTIVE CARBON INK DIAGNOSTIC INSTRUMENT (TRUE VERDICT MODULE) -->
-        <aside class="console" aria-label="Sample findings from an External Perimeter Test" data-console>
-          <div class="console__head">
-            <span class="console__title">Sample findings · Sample data</span>
-            <span class="console__badge"><span class="status-dot" aria-hidden="true"></span> Non-Intrusive</span>
-          </div>
-
-          <div class="console__tabs" role="tablist" aria-label="Observed exposure vectors">
-            <button type="button" class="ctab is-active" role="tab" aria-selected="true" data-console-tab="surface">01 Surface</button>
-            <button type="button" class="ctab" role="tab" aria-selected="false" data-console-tab="email">02 Email Trust</button>
-            <button type="button" class="ctab" role="tab" aria-selected="false" data-console-tab="creds">03 Credentials</button>
-          </div>
-          <div class="console__progress" aria-hidden="true"><span data-console-bar></span></div>
-
-          <div class="console__body">
-            <!-- Panel 01: Surface -->
-            <div class="cpanel is-active" role="tabpanel" data-console-panel="surface">
-              <div class="cpanel__meta">
-                <span class="sev sev--high">Priority 01 · Exposed Asset</span>
-                <span class="fix-time">Est. IT fix: 2 hours</span>
-              </div>
-              <div class="cpanel__target">staging-erp.example-eu.com :8443</div>
-              <p class="cpanel__desc">Unmonitored staging portal reachable on public IPv4 with outdated TLS and default admin login endpoint.</p>
-              <div class="cpanel__bars">
-                <div class="cbar">
-                  <div class="cbar__lbl"><span>External Reachability</span><strong>Public / Unfiltered</strong></div>
-                  <div class="cbar__track"><span style="width:88%; background:#1D4BFD;"></span></div>
-                </div>
-                <div class="cbar">
-                  <div class="cbar__lbl"><span>Enterprise Deal Impact</span><strong>High (NIS2 / Buyer Audit)</strong></div>
-                  <div class="cbar__track"><span style="width:76%; background:#7CA0FF;"></span></div>
-                </div>
-              </div>
-              <div class="cpanel__action">
-                <span>Action for IT / MSP:</span> Restrict port 8443 behind the VPN allowlist.
-              </div>
-            </div>
-
-            <!-- Panel 02: Email Trust -->
-            <div class="cpanel" role="tabpanel" data-console-panel="email" hidden>
-              <div class="cpanel__meta">
-                <span class="sev sev--high">Priority 02 · Spoofing Gap</span>
-                <span class="fix-time">Est. IT fix: 30 minutes</span>
-              </div>
-              <div class="cpanel__target">_dmarc.example-eu.com · p=none</div>
-              <p class="cpanel__desc">Primary invoicing domain lacks DMARC enforcement, allowing direct CEO and supplier wire-fraud impersonation.</p>
-              <div class="cpanel__bars">
-                <div class="cbar">
-                  <div class="cbar__lbl"><span>Domain Spoofing Surface</span><strong>Unblocked</strong></div>
-                  <div class="cbar__track"><span style="width:82%; background:#1D4BFD;"></span></div>
-                </div>
-                <div class="cbar">
-                  <div class="cbar__lbl"><span>Questionnaire Blocker</span><strong>Flagged by Banks &amp; Buyers</strong></div>
-                  <div class="cbar__track"><span style="width:68%; background:#7CA0FF;"></span></div>
-                </div>
-              </div>
-              <div class="cpanel__action">
-                <span>Action for IT / MSP:</span> Align SPF/DKIM records and stage DMARC policy to quarantine/reject.
-              </div>
-            </div>
-
-            <!-- Panel 03: Credentials -->
-            <div class="cpanel" role="tabpanel" data-console-panel="creds" hidden>
-              <div class="cpanel__meta">
-                <span class="sev sev--pass">Priority 03 · Credential Exposure</span>
-                <span class="fix-time">Est. IT fix: 1 hour</span>
-              </div>
-              <div class="cpanel__target">4 corporate accounts · public breach corpus</div>
-              <p class="cpanel__desc">Reusable employee passwords identified in external infostealer and third-party SaaS breach datasets.</p>
-              <div class="cpanel__bars">
-                <div class="cbar">
-                  <div class="cbar__lbl"><span>Session Hijack Risk</span><strong>Active Reuse Window</strong></div>
-                  <div class="cbar__track"><span style="width:72%; background:#1D4BFD;"></span></div>
-                </div>
-              </div>
-              <div class="cpanel__action">
-                <span>Action for IT / MSP:</span> Force token revocation, rotate passwords, confirm 100% phishing-resistant MFA.
-              </div>
-            </div>
-          </div>
-
-          <div class="console__foot">
-            <span>Every critical and high finding checked by a person</span>
-            <a href="#test-48h">Inspect full 3-page report →</a>
-          </div>
-        </aside>
+        <h1 id="hero-title">See what is exposed.<br><span class="hl">Prove what is protected.</span></h1>
+        <p class="subline">We look at your company from the internet and tell you what to fix first. Nothing to install, no disruptive tests, no hardware to buy.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
+          <a class="btn btn--outline" href="#self-check">90-Second Readiness Check ↓</a>
+        </div>
       </div>
 
       <!-- SIGNATURE CARBON INK VERDICT DOCK (DIRECTLY FROM VERDICT SYSTEM BOARD) -->
@@ -605,6 +516,6 @@
 
 </main>
 
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
