@@ -173,11 +173,11 @@
         if (checked === 0) {
           noteEl.textContent = 'Tick only what you can prove today. Zero information leaves your browser.';
         } else if (checked <= 4) {
-          noteEl.textContent = 'High external blind-spot exposure. A 48-hour independent perimeter test gives you an exact fix order before an audit or incident.';
+          noteEl.textContent = 'Several answers are missing. Begin with the ones your IT team can confirm this week.';
         } else if (checked <= 7) {
-          noteEl.textContent = 'Scores under 8/10 typically hide forgotten hosts, DMARC gaps, or questionnaire blockers that surface during enterprise deals.';
+          noteEl.textContent = 'Start from the boxes you left empty. Those are the questions a client may ask you.';
         } else {
-          noteEl.textContent = 'Strong internal baseline. An external 48-hour test validates your assumptions and produces a 1-page External Attestation for buyers.';
+          noteEl.textContent = 'Good starting point. The External Test checks the same perimeter from outside.';
         }
       }
     }
@@ -207,7 +207,7 @@
           'Kalaread 90-Second Perimeter Readiness Summary',
           'Score: ' + checked + ' / ' + items.length,
           missing.length ? '\nUnverified gaps:\n' + missing.join('\n') : '\nAll 10 controls self-verified.',
-          '\nIndependent 48h External Verification (490 EUR): https://kalaread.com'
+          '\nExternal Perimeter Test (490 EUR): https://kalaread.com'
         ];
         navigator.clipboard.writeText(lines.join('\n')).then(function () {
           var prev = copyBtn.textContent;
