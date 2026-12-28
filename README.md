@@ -19,6 +19,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 | Path | What it is |
 |---|---|
 | `index.html` | Homepage: hero, approach, capabilities, 17 services, outside-in method, work & research, contact |
+| `privacy.html` | Privacy page: what we collect, why, who receives it and how long we keep it. Update it before adding analytics, forms, a newsletter or any new outside service |
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
 | `assets/js/main.js` | Scroll reveals, typing effects, navigation state, interactive method diagram |
 | `assets/fonts/` | Switzer in four weights, unmodified from Fontshare (ITF Free Font License, which allows hosting on our own website; no subsetting or converting) |
