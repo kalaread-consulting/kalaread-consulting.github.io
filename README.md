@@ -22,7 +22,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
 | `assets/js/main.js` | Scroll reveals, typing effects, navigation state, interactive method diagram |
 | `assets/fonts/` | Switzer in four weights, unmodified from Fontshare (ITF Free Font License, which allows hosting on our own website; no subsetting or converting) |
-| `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups |
+| `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups. The name is drawn in Switzer as shapes, so the files need no font |
 | `favicon.*`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest` | Complete official favicon & PWA icon kit |
 
 ## Design system (Verdict v1.1)
