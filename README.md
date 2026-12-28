@@ -21,13 +21,14 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 | `index.html` | Homepage: hero, approach, capabilities, 17 services, outside-in method, work & research, contact |
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
 | `assets/js/main.js` | Scroll reveals, typing effects, navigation state, interactive method diagram |
+| `assets/fonts/` | Switzer in four weights, unmodified from Fontshare (ITF Free Font License, which allows hosting on our own website; no subsetting or converting) |
 | `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups |
 | `favicon.*`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest` | Complete official favicon & PWA icon kit |
 
 ## Design system (Verdict v1.1)
 
 - **Palette:** Optical White `#FFFFFF` (45%), Technical Grid `#F5F6F8` (20%), Hairline Rule `#DCE0E8`, Carbon Ink `#0B0E14` (20%), Cool Graphite `#525A69`, Official Verification Cobalt `#1D4BFD` (5% on light; `#7CA0FF` on dark), Pass Emerald `#0E8A5F` (1% binary verified/pass status).
-- **Type:** *Switzer* (500/600 display, tabular numerals), *Inter* (400–700 body), *Source Code Pro* (400/600 service codes, CVEs and telemetry).
+- **Type:** *Switzer* (400–700, tabular numerals) for everything, served from `assets/fonts/`.
 - **Motion:** reveals on scroll, slow hero drift, interactive outside-in method diagram. Everything is disabled under `prefers-reduced-motion`.
 
 ## Before January 2027 launch

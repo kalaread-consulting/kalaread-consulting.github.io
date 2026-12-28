@@ -3,8 +3,39 @@
  * ~70% Optical White (#FFFFFF) & Technical Grid (#F5F6F8)
  * ~22% Carbon Ink (#0B0E14) embedded diagnostic consoles + single closing bookend
  * ~6% Verification Cobalt (#1D4BFD) signal & actions · ~2% Pass Emerald (#0E8A5F) verified states
- * Pure Neo-Grotesque UI (Switzer 600/500/400 + Inter, tabular-nums, zero typewriter UI).
+ * Pure Neo-Grotesque UI (Switzer 600/500/400, tabular-nums, zero typewriter UI).
  */
+
+/* Switzer is served from our own website, so a visitor's browser contacts no font service.
+ * Files unmodified from Fontshare (ITF Free Font License): do not subset or convert them. */
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --ink: #0B0E14;
@@ -25,7 +56,7 @@
   --pass: #0E8A5F;
   --pass-bg: #EAF7F2;
   --pass-dark: #34D399;
-  --font: 'Switzer', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Switzer', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius: 3px;
   --max-w: 1280px;
