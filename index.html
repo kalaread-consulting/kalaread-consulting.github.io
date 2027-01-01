@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -152,28 +152,45 @@
         <p class="lead-line">Monitoring that tells you what to do.</p>
       </div>
 
-      <div class="watch">
-        <ol class="watch__steps" aria-label="How the monitoring works">
+      <figure class="sorting">
+        <canvas class="sorting__picture" data-alerts aria-hidden="true"></canvas>
+        <ol class="sorting__steps" aria-label="How the monitoring works">
           <li>
+            <p class="sorting__num">6,419</p>
+            <p class="sorting__unit">alerts recorded, 42 addresses blocked automatically</p>
             <h3>The platform watches</h3>
             <p>Logins, changed files, new programs and known weaknesses, on every computer and server you connect.</p>
           </li>
           <li>
+            <p class="sorting__num">&lt; 4 min</p>
+            <p class="sorting__unit">for AI to go through the alerts</p>
             <h3>AI helps us sort</h3>
             <p>We use it to remove false alarms, improve the rules and look into what is left.</p>
           </li>
           <li>
+            <p class="sorting__num sorting__num--blue">2</p>
+            <p class="sorting__unit">addresses left for a person to confirm</p>
             <h3>People decide</h3>
             <p>A person reviews every critical alert. AI never makes the decision.</p>
           </li>
         </ol>
+        <figcaption>Each small square is one alert. The two large ones are the addresses a person had to confirm: both were ours. Measured on our own systems, 14 to 17 December 2026.</figcaption>
+      </figure>
 
+      <div class="inbox">
+        <div class="inbox__intro">
+          <h3>What reaches your inbox</h3>
+          <p>A clear answer first, then what happened and what to do.</p>
+          <p class="inbox__hours">Our people work Monday to Friday, 9:00–18:00.</p>
+        </div>
         <article class="alert" aria-labelledby="alert-title">
-          <div class="alert__top">
-            <span>Example alert · Sample data</span>
-            <span class="alert__verdict">Check it</span>
-          </div>
-          <h3 id="alert-title">New program set to start with Windows</h3>
+          <p class="alert__top">Example alert · Sample data</p>
+          <ul class="verdict" aria-label="Answer: check it">
+            <li>Nothing known</li>
+            <li class="is-on">Check it</li>
+            <li>Known bad</li>
+          </ul>
+          <h4 id="alert-title">New program set to start with Windows</h4>
           <dl>
             <div><dt>Computer</dt><dd>Laptop 07, accounting</dd></div>
             <div><dt>What happened</dt><dd>At 10:42 a new file was set to start with Windows. A few malware scanners flag it.</dd></div>
@@ -181,16 +198,6 @@
           </dl>
         </article>
       </div>
-
-      <figure class="measured">
-        <dl>
-          <div><dd>6,419</dd><dt>alerts recorded</dt></div>
-          <div><dd>42</dd><dt>addresses blocked automatically</dt></div>
-          <div><dd>&lt; 4 min</dd><dt>for AI to go through the alerts</dt></div>
-          <div><dd>2</dd><dt>left for a person to confirm</dt></div>
-        </dl>
-        <figcaption>Measured on our own systems, 14 to 17 December 2026. Both addresses were ours. Our people work Monday to Friday, 9:00–18:00.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -263,6 +270,7 @@
 </footer>
 
 <script src="assets/js/blocks.js?v=1" defer></script>
+<script src="assets/js/alerts.js?v=1" defer></script>
 <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

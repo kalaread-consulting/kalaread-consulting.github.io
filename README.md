@@ -22,6 +22,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 | `privacy.html` | Privacy page: what we collect, why, who receives it and how long we keep it. Update it before adding analytics, forms, a newsletter or any new outside service |
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
 | `assets/js/blocks.js` | The moving blue squares (canvas). One still frame under `prefers-reduced-motion` |
+| `assets/js/alerts.js` | The monitoring picture: one square for each of the 6,419 alerts. Plays once; still under `prefers-reduced-motion` |
 | `assets/js/main.js` | Mobile menu, active section in the menu, footer year |
 | `assets/fonts/` | Switzer in four weights, unmodified from Fontshare (ITF Free Font License, which allows hosting on our own website; no subsetting or converting) |
 | `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups. The name is drawn in Switzer as shapes, so the files need no font |
