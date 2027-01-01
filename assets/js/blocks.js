@@ -54,7 +54,7 @@
     var isDark = (mode === 'dark' || mode === 'flag');
     var w = 0, h = 0, dpr = 1, cols = 0, rows = 0;
     var cell = 12, gap = 2, sq = 10;
-    var pointerX = 0.72, pointerY = 0.38, pointerStrength = 0;
+    var pointerX = 0.72, pointerY = 0.38, pointerStrength = 0, pointerInside = false;
     var visible = true, lastTime = 0.65;
 
     function configure() {
@@ -133,10 +133,21 @@
             val = cb * 1.12 * (0.48 + 0.62 * Math.pow(nx, 0.62));
           }
 
-          if (val < threshold) continue;
-          ctx.fillStyle = isDark ? colorDark(val) : colorLight(val);
-          ctx.fillRect(px, py, sq, sq);
-          drawn++;
+          if (val >= threshold) {
+            ctx.fillStyle = isDark ? colorDark(val) : colorLight(val);
+            ctx.fillRect(px, py, sq, sq);
+            drawn++;
+          }
+          if (mode === 'dark' && pointerStrength > 0.01) { // blue light under the pointer
+            var lx = (nx - pointerX) * (w / h), ly = ny - pointerY;
+            var glow = pointerStrength * Math.exp(-(lx * lx + ly * ly) * 11.0);
+            if (glow > 0.04) {
+              ctx.globalAlpha = Math.min(1, glow * 1.15);
+              ctx.fillStyle = '#1D4BFD';
+              ctx.fillRect(px, py, sq, sq);
+              ctx.globalAlpha = 1;
+            }
+          }
         }
       }
       canvas.dataset.rendered = '1';
@@ -152,17 +163,21 @@
     }
     window.addEventListener('resize', function () { configure(); draw(lastTime); });
 
-    if (mode === 'hero' && finePointer && !reduceMotion) {
-      var heroEl = canvas.closest('.hero');
+    if ((mode === 'hero' || mode === 'dark') && finePointer && !reduceMotion) {
+      var heroEl = canvas.closest('.hero, .showcase');
       if (heroEl) {
         heroEl.addEventListener('pointermove', function (e) {
           var rect = canvas.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
           pointerX = (e.clientX - rect.left) / rect.width;
           pointerY = (e.clientY - rect.top) / rect.height;
-          pointerStrength = 1.0;
+          pointerInside = true;
+          if (mode === 'hero') pointerStrength = 1.0;
         });
-        heroEl.addEventListener('pointerleave', function () { pointerStrength = 0.0; });
+        heroEl.addEventListener('pointerleave', function () {
+          pointerInside = false;
+          if (mode === 'hero') pointerStrength = 0.0;
+        });
       }
     }
 
@@ -176,7 +191,15 @@
     return {
       tick: function (sec) {
         if (!visible) return;
-        pointerStrength *= 0.96;
+        if (mode === 'dark') {
+          pointerStrength += ((pointerInside ? 1 : 0) - pointerStrength) * 0.14;
+          if (pointerStrength < 0.005) pointerStrength = 0;
+          var panel = canvas.parentNode.style; // thins the scrim around the pointer, see .showcase__scrim
+          panel.setProperty('--lit', pointerStrength.toFixed(3));
+          panel.setProperty('--mx', (pointerX * 100).toFixed(2) + '%');
+          panel.setProperty('--my', (pointerY * 100).toFixed(2) + '%');
+        }
+        else pointerStrength *= 0.96;
         draw(sec);
       }
     };
