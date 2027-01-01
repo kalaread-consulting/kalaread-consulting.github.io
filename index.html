@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
 
     <nav class="nav__links" id="primary-nav" aria-label="Primary" data-nav-menu>
       <a href="#services" data-nav-link="services">Services</a>
+      <a href="#monitoring" data-nav-link="monitoring">Monitoring</a>
       <a href="#proof" data-nav-link="proof">Proof</a>
       <a href="#partners" data-nav-link="partners">Partners</a>
       <a class="nav__cta" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call <span class="arr arr--r" aria-hidden="true">→</span></a>
@@ -131,7 +132,7 @@
         <li>
           <span class="ledger__num">03</span>
           <strong class="ledger__name">Watch</strong>
-          <p class="ledger__desc">Monitoring across devices, cloud mail, web surface, and leaks.</p>
+          <p class="ledger__desc">Monitoring across devices, cloud mail, web surface, and leaks. <a class="ledger__link" href="#monitoring">How it works</a></p>
           <span class="ledger__tag">Mon–Fri · 9:00–18:00</span>
         </li>
         <li>
@@ -141,6 +142,55 @@
           <span class="ledger__tag">Evidence-backed</span>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="band" id="monitoring" aria-labelledby="monitoring-title">
+    <div class="container">
+      <div class="asym">
+        <h2 class="eyebrow" id="monitoring-title">Monitoring</h2>
+        <p class="lead-line">Monitoring that tells you what to do.</p>
+      </div>
+
+      <div class="watch">
+        <ol class="watch__steps" aria-label="How the monitoring works">
+          <li>
+            <h3>The platform watches</h3>
+            <p>Logins, changed files, new programs and known weaknesses, on every computer and server you connect.</p>
+          </li>
+          <li>
+            <h3>AI helps us sort</h3>
+            <p>We use it to remove false alarms, improve the rules and look into what is left.</p>
+          </li>
+          <li>
+            <h3>People decide</h3>
+            <p>A person reviews every critical alert. AI never makes the decision.</p>
+          </li>
+        </ol>
+
+        <article class="alert" aria-labelledby="alert-title">
+          <div class="alert__top">
+            <span>Example alert · Sample data</span>
+            <span class="alert__verdict">Check it</span>
+          </div>
+          <h3 id="alert-title">New program set to start with Windows</h3>
+          <dl>
+            <div><dt>Computer</dt><dd>Laptop 07, accounting</dd></div>
+            <div><dt>What happened</dt><dd>At 10:42 a new file was set to start with Windows. A few malware scanners flag it.</dd></div>
+            <div><dt>What to do</dt><dd>If nobody put it there on purpose, delete it and run a full scan.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <figure class="measured">
+        <dl>
+          <div><dd>6,419</dd><dt>alerts recorded</dt></div>
+          <div><dd>42</dd><dt>addresses blocked automatically</dt></div>
+          <div><dd>&lt; 4 min</dd><dt>for AI to go through the alerts</dt></div>
+          <div><dd>2</dd><dt>left for a person to confirm</dt></div>
+        </dl>
+        <figcaption>Measured on our own systems, 14 to 17 December 2026. Both addresses were ours. Our people work Monday to Friday, 9:00–18:00.</figcaption>
+      </figure>
     </div>
   </section>
 

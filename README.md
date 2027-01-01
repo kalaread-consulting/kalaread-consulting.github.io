@@ -18,7 +18,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: hero, outside-in method, services, proof, partners and contact |
+| `index.html` | Homepage: hero, outside-in method, services, monitoring, proof, partners and contact |
 | `privacy.html` | Privacy page: what we collect, why, who receives it and how long we keep it. Update it before adding analytics, forms, a newsletter or any new outside service |
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
 | `assets/js/blocks.js` | The moving blue squares (canvas). One still frame under `prefers-reduced-motion` |
