@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kalaread Consulting · External Perimeter Test, Monitoring and Compliance</title>
   <meta name="description" content="An external perimeter test for 490 €, with nothing to install. Then monitoring in business hours and compliance evidence, for companies in Europe.">
   <meta name="theme-color" content="#FFFFFF">
@@ -24,496 +24,195 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
-<!-- TRUE VERDICT OPTICAL WHITE NAVIGATION BAR -->
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="nav" data-nav>
   <div class="nav__inner">
-    <div class="nav__left">
-      <a class="nav__brand" href="#top" aria-label="Kalaread, home">
-        <img src="assets/img/logo/kalaread-short-light.svg" height="28" alt="Kalaread">
-      </a>
-      <span class="nav__divider" aria-hidden="true"></span>
-      <span class="nav__status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Report in 5 to 6 working days · Max 8 / mo</span>
-      </span>
-    </div>
+    <a class="nav__brand" href="#top" aria-label="Kalaread, home">
+      <img src="assets/img/logo/kalaread-short-light.svg" height="22" alt="Kalaread">
+    </a>
 
-    <nav class="nav__links" aria-label="Primary" data-nav-menu>
-      <a href="#test-48h" data-nav-link="test-48h">External Test</a>
-      <a href="#architecture" data-nav-link="architecture">Services</a>
-      <a href="#self-check" data-nav-link="self-check">Self-Check</a>
+    <nav class="nav__links" id="primary-nav" aria-label="Primary" data-nav-menu>
+      <a href="#services" data-nav-link="services">Services</a>
+      <a href="#proof" data-nav-link="proof">Proof</a>
       <a href="#partners" data-nav-link="partners">Partners</a>
+      <a class="nav__cta" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call <span class="arr arr--r" aria-hidden="true">→</span></a>
     </nav>
 
-    <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test</a>
-      <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
-        <span></span><span></span>
-      </button>
-    </div>
+    <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
-<main id="top">
+<div class="page-frame">
+<main id="main">
+  <div id="top"></div>
 
-  <!-- 00 · OPTICAL WHITE SWISS VERDICT HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <img class="bg-full" data-parallax-bg src="assets/img/graphics/k-branch-canopy-light.svg?v=3" alt="" aria-hidden="true">
+    <canvas class="hero__blocks" data-blocks="hero" aria-hidden="true"></canvas>
     <div class="container hero__inner">
-      <div class="hero__copy">
-        <div class="eyebrow">
-          <span class="eyebrow__dot" aria-hidden="true"></span>
-          <span>Independent Perimeter Verification · Europe</span>
-        </div>
-        <h1 id="hero-title">See what is exposed.<br><span class="hl">Prove what is protected.</span></h1>
-        <p class="subline">We look at your company from the internet and tell you what to fix first. Nothing to install, no disruptive tests, no hardware to buy.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
-          <a class="btn btn--outline" href="#self-check">90-Second Readiness Check ↓</a>
+      <h1 id="hero-title">See what is exposed.<br>Prove what is protected<span class="hl">.</span></h1>
+
+      <div class="hero__rule">
+        <p class="hero__sub">Independent external security checks for European companies. Nothing to install.</p>
+        <div class="hero__actions">
+          <a class="btn-primary" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call · 30 Min <span class="arr arr--r" aria-hidden="true">→</span></a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- SIGNATURE CARBON INK VERDICT DOCK (DIRECTLY FROM VERDICT SYSTEM BOARD) -->
-      <dl class="verdict-dock" aria-label="Core engagement specifications">
-        <div class="verdict-dock__cell">
-          <dt>From payment and signed authorisation</dt>
-          <dd>5–6 working days</dd>
+  <section class="band" id="method" aria-labelledby="method-title">
+    <div class="container">
+      <div class="asym">
+        <h2 class="eyebrow" id="method-title">Outside-In</h2>
+        <p class="lead-line">What a stranger can reach from the internet.</p>
+      </div>
+
+      <div class="showcase">
+        <canvas class="showcase__blocks" data-blocks="dark" aria-hidden="true"></canvas>
+        <div class="showcase__scrim" aria-hidden="true"></div>
+        <div class="showcase__inner">
+          <div class="showcase__meta"><span class="dot dot--cobalt" aria-hidden="true"></span><span>External Perimeter · Written Authorisation</span></div>
+          <div class="showcase__grid">
+            <article class="showcase__col">
+              <span class="showcase__idx">01</span>
+              <h3>Exposed services</h3>
+              <p>Admin panels and remote access.</p>
+            </article>
+            <article class="showcase__col">
+              <span class="showcase__idx">02</span>
+              <h3>Forgotten hosts</h3>
+              <p>Unmonitored subdomains and staging.</p>
+            </article>
+            <article class="showcase__col">
+              <span class="showcase__idx">03</span>
+              <h3>Email trust</h3>
+              <p>Spoofing and auth gaps on your domains.</p>
+            </article>
+            <article class="showcase__col">
+              <span class="showcase__idx">04</span>
+              <h3>Leaked logins</h3>
+              <p>Credentials exposed in public breaches.</p>
+            </article>
+          </div>
+          <div class="showcase__foot">Rate-limited checks. Critical findings verified by a person.</div>
         </div>
-        <div class="verdict-dock__cell">
-          <dt>100% credited within 14 days</dt>
-          <dd>490 € <span>+ VAT</span></dd>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="asym">
+        <h2 class="eyebrow" id="services-title">Services</h2>
+        <p class="lead-line">Start with the External Test. Go deeper only if needed.</p>
+      </div>
+
+      <ol class="ledger" aria-label="Services">
+        <li id="test-48h">
+          <span class="ledger__num ledger__num--active">01</span>
+          <strong class="ledger__name">External Test</strong>
+          <p class="ledger__desc">Management report and IT annex on a 30-minute call.</p>
+          <span class="ledger__tag">490 € + VAT · 5–6 working days</span>
+        </li>
+        <li>
+          <span class="ledger__num">02</span>
+          <strong class="ledger__name">See</strong>
+          <p class="ledger__desc">Internal and external exposure assessment with critical retest.</p>
+          <span class="ledger__tag">Fixed scope</span>
+        </li>
+        <li>
+          <span class="ledger__num">03</span>
+          <strong class="ledger__name">Watch</strong>
+          <p class="ledger__desc">Monitoring across devices, cloud mail, web surface, and leaks.</p>
+          <span class="ledger__tag">Mon–Fri · 9:00–18:00</span>
+        </li>
+        <li>
+          <span class="ledger__num">04</span>
+          <strong class="ledger__name">Prove</strong>
+          <p class="ledger__desc">NIS2 and ISO 27001 readiness with client-owned evidence.</p>
+          <span class="ledger__tag">Evidence-backed</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="proof" aria-labelledby="proof-title">
+    <div class="container">
+      <div class="asym">
+        <h2 class="eyebrow" id="proof-title">Independent Proof</h2>
+        <p class="lead-line">Public work you can inspect yourself.</p>
+      </div>
+
+      <div class="proof-split" aria-label="Independent Proof">
+        <article class="proof-flag">
+          <canvas class="flag__blocks" data-blocks="flag" aria-hidden="true"></canvas>
+          <div class="cred__meta"><span class="dot dot--cobalt" aria-hidden="true"></span><span>NVD · 2025</span></div>
+          <h3>CVE-2025-49618</h3>
+          <p>Plesk login page exposing cloud access keys. Found by Gaetano Cesano.</p>
+          <a class="cred__foot" href="https://nvd.nist.gov/vuln/detail/CVE-2025-49618" target="_blank" rel="noopener">NIST NVD <span class="arr arr--ur" aria-hidden="true">↗</span></a>
+        </article>
+        <div class="proof-stack">
+          <article class="proof-item">
+            <div class="cred__meta"><span class="dot dot--green" aria-hidden="true"></span><span>Anthropic · 2026</span></div>
+            <h3>Anthropic Cyber Verification Program</h3>
+            <p>Our technical director is approved for defensive security work.</p>
+            <span class="cred__foot cred__foot--muted">Approved Oct 2026</span>
+          </article>
+          <article class="proof-item">
+            <div class="cred__meta"><span class="dot dot--ink" aria-hidden="true"></span><span>Open Source</span></div>
+            <h3>pentagiSLM</h3>
+            <p>Safety-bounded local-model fork of PentAGI by vxcontrol.</p>
+            <a class="cred__foot" href="https://github.com/zSkallywag/pentagiSLM" target="_blank" rel="noopener">GitHub <span class="arr arr--ur" aria-hidden="true">↗</span></a>
+          </article>
         </div>
-        <div class="verdict-dock__cell">
-          <dt>Senior execution capacity</dt>
-          <dd>Max 8 / mo</dd>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--close" id="partners" aria-labelledby="partners-title">
+    <canvas class="close__blocks" data-blocks="close" aria-hidden="true"></canvas>
+    <div class="container"><canvas class="horizon__blocks" data-blocks="horizon" aria-hidden="true"></canvas></div>
+    <div class="container close-grid">
+      <dl class="figures">
+        <div>
+          <dd>0%</dd>
+          <dt>Hardware or license resale</dt>
         </div>
-        <div class="verdict-dock__cell">
-          <dt>Independent of your IT / MSP</dt>
-          <dd class="pass-text">0% Resale</dd>
+        <div>
+          <dd>100%</dd>
+          <dt>Remediation stays with your IT</dt>
         </div>
       </dl>
-    </div>
-  </section>
 
-  <!-- 01 · THE 48-HOUR SINGLE DOOR (UNIFIED SWISS BENTO + INLINE 3-PAGE INSPECTOR) -->
-  <section class="section" id="test-48h" aria-labelledby="door-title">
-    <div class="container">
-      <div class="sec-bar">
-        <span>01 / Single Entry Point</span>
-        <span>External Perimeter Test · 48 Working Hours</span>
-      </div>
-
-      <div class="sec-intro">
-        <h2 id="door-title">Start with <span class="hl">concrete proof</span>.</h2>
-        <p>Before you spend on audits or monthly fees, find out what a stranger can see of your company from the internet.</p>
-      </div>
-
-      <div class="door-bento">
-        <!-- Left: Carbon Ink 490 € Vault + 3 Named Bonuses + Outcome -->
-        <div class="offer-vault">
-          <div class="vault-card">
-            <div class="vault-card__top">
-              <span class="vault-kicker">Fixed Scope · 48 Working Hours</span>
-              <span class="vault-cap">Max 8 / mo</span>
-            </div>
-            <div class="vault-price">490 € <span>+ VAT</span></div>
-            <p class="vault-sub">A test you authorise in writing, a 3-page report for management, and a 30-minute results call with you and your IT team&nbsp;or&nbsp;MSP.</p>
-            <div class="vault-guarantee">
-              <strong>Clear outcome:</strong> You get the report within 48 working hours (5 to 6 working days) of payment and signed authorisation, whether we find problems or not.
-            </div>
-            <a class="btn btn--primary btn--full" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call · 30 Min →</a>
-          </div>
-
-          <div class="bonus-list" aria-label="What is included">
-            <div class="bonus-item">
-              <div class="bonus-item__k">Included 01</div>
-              <div class="bonus-item__v"><strong>Technical annex</strong> for your IT team or MSP, with a recommended fix for each finding.</div>
-            </div>
-            <div class="bonus-item">
-              <div class="bonus-item__k">Included 02</div>
-              <div class="bonus-item__v"><strong>30-minute results call</strong> with our technical director.</div>
-            </div>
-            <div class="bonus-item">
-              <div class="bonus-item__k">Included 03</div>
-              <div class="bonus-item__v"><strong>490 € credited in full</strong> if you sign the Assessment within 14 days of the results call.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Inline Interactive 3-Page Report Anatomy Switcher (No Modal Wall) -->
-        <div class="report-inspector" data-report-inspector>
-          <div class="ri-head">
-            <div>
-              <div class="ri-kicker">Deliverable Anatomy · Sample data</div>
-              <h3>Inspect what arrives in your inbox</h3>
-            </div>
-            <div class="ri-tabs" role="tablist" aria-label="Report pages">
-              <button type="button" class="ritab is-active" role="tab" aria-selected="true" data-report-tab="p1">Page 01</button>
-              <button type="button" class="ritab" role="tab" aria-selected="false" data-report-tab="p2">Page 02</button>
-              <button type="button" class="ritab" role="tab" aria-selected="false" data-report-tab="p3">Page 03</button>
-            </div>
-          </div>
-
-          <!-- Page 01 Visual Sheet -->
-          <div class="ri-sheet is-active" role="tabpanel" data-report-panel="p1">
-            <div class="sheet-bar">
-              <span>KALAREAD · PAGE 01 / 03</span>
-              <strong>What a stranger sees</strong>
-            </div>
-            <div class="sheet-body">
-              <h4>Plain-language posture in 5 minutes</h4>
-              <p>One page your management can read: what is visible, why it matters and the three things to fix first.</p>
-              <div class="sheet-metrics">
-                <div class="smet"><span>Systems reachable</span><strong>14</strong></div>
-                <div class="smet"><span>Ranked Priorities</span><strong>3 Actions</strong></div>
-                <div class="smet"><span>Addresses in breaches</span><strong>4</strong></div>
-              </div>
-              <div class="sheet-rows">
-                <div class="sline"><span class="snum">01</span><span>Forgotten staging subdomain exposing admin panel</span><span class="stag stag--cobalt">Critical</span></div>
-                <div class="sline"><span class="snum">02</span><span>Unenforced DMARC spoofing policy on invoicing domain</span><span class="stag stag--ink">High</span></div>
-                <div class="sline"><span class="snum">03</span><span>Leaked corporate credentials in external breach logs</span><span class="stag stag--muted">Medium</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Page 02 Visual Sheet -->
-          <div class="ri-sheet" role="tabpanel" data-report-panel="p2" hidden>
-            <div class="sheet-bar">
-              <span>KALAREAD · PAGE 02 / 03</span>
-              <strong>What is exposed</strong>
-            </div>
-            <div class="sheet-body">
-              <h4>What is reachable, area by area</h4>
-              <p>We use scanners at a limited rate, within the scope you authorise. A person checks every critical and high finding before it enters your report.</p>
-              <div class="sheet-rows">
-                <div class="sline"><span class="snum">A</span><span>Public domains, active subdomains &amp; shadow hosts</span><span class="stag stag--cobalt">Mapped</span></div>
-                <div class="sline"><span class="snum">B</span><span>Exposed RDP, VPN, SSH &amp; remote admin interfaces</span><span class="stag stag--ink">Verified</span></div>
-                <div class="sline"><span class="snum">C</span><span>TLS posture, SPF / DKIM / DMARC email authentication</span><span class="stag stag--ink">Audited</span></div>
-                <div class="sline"><span class="snum">D</span><span>Publicly breached corporate accounts &amp; metadata leaks</span><span class="stag stag--pass">Checked</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Page 03 Visual Sheet -->
-          <div class="ri-sheet" role="tabpanel" data-report-panel="p3" hidden>
-            <div class="sheet-bar">
-              <span>KALAREAD · PAGE 03 / 03</span>
-              <strong>What it means for contracts and continuity</strong>
-            </div>
-            <div class="sheet-body">
-              <h4>The business side, and the limits of the test</h4>
-              <p>This test looks only from outside. It does not see internal accounts, second factors, network segmentation, computer updates or backups.</p>
-              <div class="sheet-rows">
-                <div class="sline"><span class="snum">A</span><span>Risk of downtime: which system, and what a stop would cost</span><span class="stag stag--ink">Continuity</span></div>
-                <div class="sline"><span class="snum">B</span><span>Client questionnaires and NIS2: answers you cannot support today</span><span class="stag stag--cobalt">Contracts</span></div>
-                <div class="sline"><span class="snum">C</span><span>Data and reputation</span><span class="stag stag--ink">Trust</span></div>
-                <div class="sline"><span class="snum">+</span><span>Technical annex for IT: evidence and a recommended fix for each finding</span><span class="stag stag--pass">Included</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ri-foot">
-            <span>No raw scanner output · Critical and high findings checked by a person</span>
-            <a href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
-          </div>
+      <div class="close-copy">
+        <h2 class="close-title" id="partners-title">Your IT stays yours.<br>We verify.</h2>
+        <div class="hero__actions">
+          <a class="btn-primary" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call · 30 Min <span class="arr arr--r" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Partner inquiry <span class="arr arr--ur" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- 02 · OUTSIDE-IN ARCHITECTURE (INTERACTIVE K-BRANCH RAIL ON OPTICAL WHITE) -->
-  <section class="section section--bordered" id="architecture" aria-labelledby="arch-title">
-    <div class="container">
-      <div class="sec-bar">
-        <span>02 / Services</span>
-        <span>One Test · Three Services</span>
-      </div>
-
-      <div class="sec-intro">
-        <h2 id="arch-title">Go deeper only if <span class="hl">you&nbsp;need&nbsp;to</span>.</h2>
-        <p>Everyone starts with the External Test. After the results call, you decide whether to go on with one of three services. Select one to see what it includes.</p>
-      </div>
-
-      <!-- Interactive Horizontal K-Branch Rail -->
-      <div class="arch-rail" data-arch-stepper>
-        <div class="arch-track" aria-hidden="true">
-          <div class="arch-track__line"></div>
-          <div class="arch-track__pulse"></div>
-        </div>
-        <div class="arch-steps" role="tablist" aria-label="Services">
-          <button type="button" class="astep is-active" role="tab" aria-selected="true" data-arch-step="entry">
-            <span class="astep__dot"></span>
-            <span class="astep__num">Start here</span>
-            <strong class="astep__name">External Test</strong>
-            <span class="astep__meta">490 € · From the outside</span>
-          </button>
-          <button type="button" class="astep" role="tab" aria-selected="false" data-arch-step="see">
-            <span class="astep__dot"></span>
-            <span class="astep__num">Service 1 · See</span>
-            <strong class="astep__name">Exposure Assessment</strong>
-            <span class="astep__meta">Fixed price · 490 € credited</span>
-          </button>
-          <button type="button" class="astep" role="tab" aria-selected="false" data-arch-step="watch">
-            <span class="astep__dot"></span>
-            <span class="astep__num">Service 2 · Watch</span>
-            <strong class="astep__name">Continuous Monitoring</strong>
-            <span class="astep__meta">Three levels · Monday to Friday</span>
-          </button>
-          <button type="button" class="astep" role="tab" aria-selected="false" data-arch-step="prove">
-            <span class="astep__dot"></span>
-            <span class="astep__num">Service 3 · Prove</span>
-            <strong class="astep__name">Compliance &amp; Evidence</strong>
-            <span class="astep__meta">NIS2 · ISO 27001 · Questionnaires</span>
-          </button>
-        </div>
-
-        <div class="arch-detail">
-          <div class="adetail is-active" role="tabpanel" data-arch-panel="entry">
-            <div class="adetail__col">
-              <div class="adetail__k">Start here</div>
-              <h3>A clear view from outside in 5 to 6 working days</h3>
-              <p>Once you authorise it in writing, we look at your company from the internet, as a stranger would. There is nothing to install, and you find out what to fix&nbsp;first.</p>
-            </div>
-            <div class="adetail__specs">
-              <div><span>You get</span><strong>A 3-page report for management and a results call of 30&nbsp;minutes</strong></div>
-              <div><span>For your IT</span><strong>A technical annex with a recommended fix for each finding</strong></div>
-              <div><span>Price</span><strong>490 € + VAT, credited in full if you sign the Assessment within 14 days of the results&nbsp;call</strong></div>
-            </div>
-          </div>
-
-          <div class="adetail" role="tabpanel" data-arch-panel="see" hidden>
-            <div class="adetail__col">
-              <div class="adetail__k">Service 1 · See</div>
-              <h3>The full picture, inside&nbsp;and&nbsp;out</h3>
-              <p>The Test only sees the outside. This review also looks inside: who can log in to what, how your network is protected, how quickly updates are installed and when a backup was last restored for real.</p>
-            </div>
-            <div class="adetail__specs">
-              <div><span>You get</span><strong>The top 5 risks for management and a 30/60/90-day plan for your IT team or MSP</strong></div>
-              <div><span>After the fixes</span><strong>We test the critical findings again and give you the result in&nbsp;writing</strong></div>
-              <div><span>Penetration tests</span><strong>Only if needed, after the review, with a separate&nbsp;quote</strong></div>
-              <div><span>Price</span><strong>1,500–5,500 € + VAT depending on the size of your company, minus your 490 € if you sign within 14 days of the results&nbsp;call</strong></div>
-            </div>
-          </div>
-
-          <div class="adetail" role="tabpanel" data-arch-panel="watch" hidden>
-            <div class="adetail__col">
-              <div class="adetail__k">Service 2 · Watch</div>
-              <h3>We keep watch and tell you what matters</h3>
-              <p>We monitor your computers and servers, Microsoft 365 or Google Workspace, what is visible from the internet and leaked company logins. Every month you get one page your management can read. Help during an incident is available by monthly retainer or by the hour.</p>
-            </div>
-            <div class="adetail__specs">
-              <div><span>Essential</span><strong>Your IT team gets the alerts, and we review the critical ones the next&nbsp;working&nbsp;day</strong></div>
-              <div><span>Continuity</span><strong>Our analyst checks every alert and answers critical ones within 4&nbsp;working&nbsp;hours</strong></div>
-              <div><span>Perimeter</span><strong>We also step in: isolate a computer or lock a stolen account</strong></div>
-              <div><span>Our hours</span><strong>Monday to Friday, 9:00–18:00</strong></div>
-              <div><span>Price</span><strong>Quoted after the Test, 12-month contract</strong></div>
-            </div>
-          </div>
-
-          <div class="adetail" role="tabpanel" data-arch-panel="prove" hidden>
-            <div class="adetail__col">
-              <div class="adetail__k">Service 3 · Prove</div>
-              <h3>The proof your clients and auditors ask for</h3>
-              <p>We help you prepare for NIS2 and ISO&nbsp;27001, answer the security questionnaires your clients send, and train your team, including practice phishing emails. Every “yes” we help you sign rests on real evidence.</p>
-            </div>
-            <div class="adetail__specs">
-              <div><span>You get</span><strong>A folder of evidence ready to send to your&nbsp;clients</strong></div>
-              <div><span>Your data</span><strong>Stays yours: kept encrypted and deleted when the contract ends, with written&nbsp;confirmation</strong></div>
-              <div><span>Price</span><strong>Quoted after the Test, 12-month contract</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 · 90-SECOND PERIMETER READINESS SCORE (TECHNICAL GRID SURFACE #F5F6F8) -->
-  <section class="section section--grid" id="self-check" aria-labelledby="check-title">
-    <div class="container">
-      <div class="sec-bar">
-        <span>03 / Self-Assessment Instrument</span>
-        <span>Runs Locally in Your Browser · Zero Data Sent</span>
-      </div>
-
-      <div class="sec-intro">
-        <h2 id="check-title">Score your perimeter in <span class="hl">90 seconds</span>.</h2>
-        <p>Select every control you can verify with evidence today without guessing. Copy the readout for your IT lead or CFO.</p>
-      </div>
-
-      <div class="gauge-split" data-self-check>
-        <div class="gauge-console">
-          <div class="gauge-top">
-            <span>Perimeter Readiness Score</span>
-            <button class="gauge-reset" type="button" data-check-reset>Reset</button>
-          </div>
-
-          <svg class="gauge-svg" viewBox="0 0 320 320" aria-live="polite">
-            <circle cx="160" cy="160" r="136" stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="none"/>
-            <circle cx="160" cy="160" r="112" stroke="rgba(255,255,255,0.12)" stroke-width="12" stroke-dasharray="60 10.37" transform="rotate(-90 160 160)" fill="none"/>
-            <circle class="gauge-arc" data-gauge-arc cx="160" cy="160" r="112" stroke="#1D4BFD" stroke-width="12" stroke-dasharray="703.72" stroke-dashoffset="703.72" transform="rotate(-90 160 160)" fill="none"/>
-            <circle cx="160" cy="160" r="84" stroke="rgba(124,160,255,0.22)" stroke-width="1" stroke-dasharray="2 6" fill="none"/>
-            <text x="160" y="158" text-anchor="middle" font-family="Switzer, Inter, sans-serif" font-size="56" font-weight="600" letter-spacing="-2.5" fill="#FFFFFF" data-gauge-score>0 / 10</text>
-            <text x="160" y="188" text-anchor="middle" font-family="Switzer, Inter, sans-serif" font-size="13" font-weight="500" fill="#7CA0FF" data-gauge-status>Select verified controls</text>
-          </svg>
-
-          <div class="gauge-foot">
-            <p data-gauge-note>Tick only what you can prove today. Zero information leaves your browser.</p>
-            <div class="gauge-actions">
-              <a class="btn btn--primary btn--full" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
-              <button class="btn btn--ghost-dark btn--full" type="button" data-copy-summary>Copy Readiness Summary</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="check-grid" role="group" aria-label="10 External Perimeter Controls">
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">01</span>
-            <span class="ctile__text">Complete inventory of public subdomains</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">02</span>
-            <span class="ctile__text">DMARC enforced against domain spoofing</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">03</span>
-            <span class="ctile__text">Zero public RDP or admin panels exposed</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">04</span>
-            <span class="ctile__text">100% MFA across M365 / Google Workspace</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">05</span>
-            <span class="ctile__text">Leaked corporate credentials checked &lt; 90d</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">06</span>
-            <span class="ctile__text">Immutable backup restore tested &lt; 6 months</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">07</span>
-            <span class="ctile__text">Public cloud buckets &amp; TLS certs audited</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">08</span>
-            <span class="ctile__text">Buyer security questionnaire evidence ready</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">09</span>
-            <span class="ctile__text">Independent external review in last 12 mo</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="ctile" aria-pressed="false" data-check-item>
-            <span class="ctile__num">10</span>
-            <span class="ctile__text">Named 1-hour incident escalation owner</span>
-            <span class="ctile__box" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · VERIFIED PROOF & ZERO-CONFLICT PARTNERS (OPTICAL WHITE + SIGNATURE COBALT CARD) -->
-  <section class="section" id="partners" aria-labelledby="proof-title">
-    <div class="container">
-      <div class="sec-bar">
-        <span>04 / Proof &amp; Partners</span>
-        <span>Public Research Record · Zero-Conflict Channel</span>
-      </div>
-
-      <div class="sec-intro">
-        <h2 id="proof-title">Proof you can <span class="hl">verify independently</span>.</h2>
-      </div>
-
-      <div class="proof-ledger">
-        <article class="pledger-card">
-          <div class="pledger-card__top">
-            <span class="pledger-tag">Public Advisory · NIST NVD</span>
-            <span class="pledger-pill">✓ Verified</span>
-          </div>
-          <h3>CVE-2025-49618</h3>
-          <p>The login page in a version of Plesk, software used to run websites, could reveal cloud access keys to anyone who opened it. Found by our technical director, Gaetano Cesano.</p>
-          <a class="pledger-link" href="https://nvd.nist.gov/vuln/detail/CVE-2025-49618" target="_blank" rel="noopener">View NIST NVD record →</a>
-        </article>
-
-        <article class="pledger-card">
-          <div class="pledger-card__top">
-            <span class="pledger-tag">Defensive Research</span>
-            <span class="pledger-pill">✓ Active</span>
-          </div>
-          <h3>Anthropic Cyber Verification Program</h3>
-          <p>Our technical director is approved for Anthropic's program, which gives access to Claude models for defensive security work.</p>
-          <span class="pledger-muted">Approved October 2026</span>
-        </article>
-
-        <article class="pledger-card">
-          <div class="pledger-card__top">
-            <span class="pledger-tag">Open-Source Lab</span>
-            <span class="pledger-pill">✓ Open Repo</span>
-          </div>
-          <h3>pentagiSLM</h3>
-          <p>Our fork of PentAGI by vxcontrol. It adds safety limits to security testing agents that run on small local models.</p>
-          <a class="pledger-link" href="https://github.com/zSkallywag/pentagiSLM" target="_blank" rel="noopener">View GitHub repository →</a>
-        </article>
-      </div>
-
-      <!-- SIGNATURE VERIFICATION COBALT PARTNER MODULE (FROM VERDICT APPLICATIONS BOARD) -->
-      <div class="partner-cobalt">
-        <img class="partner-cobalt__art" src="assets/img/graphics/k-branch-edge-light.svg?v=3" alt="" aria-hidden="true" loading="lazy">
-        <div class="partner-cobalt__grid">
-          <div class="partner-cobalt__copy">
-            <div class="partner-cobalt__kicker">Zero-Conflict Partner Program · MSPs · ISO/DPO · Cyber Brokers</div>
-            <h2>Your IT stays yours.<br>We verify.</h2>
-            <p>Written non-solicitation boundary. Zero hardware or license resale. Offer your clients an independent perimeter test and keep 100% of the remediation.</p>
-          </div>
-
-          <div class="partner-cobalt__right">
-            <dl class="partner-stats">
-              <div><dt>Hardware or license resale</dt><dd>0%</dd></div>
-              <div><dt>Remediation stays with your IT</dt><dd>100%</dd></div>
-              <div><dt>Year-1 referral share</dt><dd>15–20%</dd></div>
-            </dl>
-            <a class="btn btn--white" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request Partner Brief →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 · SINGLE EARNED CLOSING BOOKEND & FOOTER (CARBON INK + ANIMATED K-BRANCH) -->
-  <section class="closing" id="contact" aria-labelledby="closing-title">
-    <img class="bg-full" src="assets/img/graphics/k-branch-canopy-dark.svg?v=3" alt="" aria-hidden="true" loading="lazy">
-    <div class="container closing__inner">
-      <div class="cta-row">
-        <div>
-          <h2 id="closing-title">Start from the outside.</h2>
-          <p>490 € + VAT · Report in 5 to 6 working days · Credited in full if you sign the Assessment within 14 days of the results call.</p>
-        </div>
-        <a class="btn btn--primary btn--lg" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test · 490 € →</a>
-      </div>
-
-      <footer class="ftr-line">
-        <img src="assets/img/logo/kalaread-short-dark.svg" height="24" alt="Kalaread">
-        <span>Kalaread Consulting · Europe</span>
-        <span><a href="privacy.html">Privacy</a> · kalaread.com · © <span data-year>2026</span></span>
-      </footer>
-    </div>
-  </section>
-
 </main>
+</div>
 
-<script src="assets/js/main.js?v=5" defer></script>
+<footer class="footer">
+  <div class="container footer__inner">
+    <img src="assets/img/logo/kalaread-short-light.svg" height="20" alt="Kalaread">
+    <span>Kalaread Consulting · Europe</span>
+    <span><a href="privacy.html">Privacy</a> · kalaread.com · © <span data-year>2026</span></span>
+  </div>
+</footer>
+
+<script src="assets/js/blocks.js?v=1" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

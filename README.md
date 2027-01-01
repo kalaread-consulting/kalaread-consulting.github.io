@@ -18,10 +18,11 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: hero, approach, capabilities, 17 services, outside-in method, work & research, contact |
+| `index.html` | Homepage: hero, outside-in method, services, proof, partners and contact |
 | `privacy.html` | Privacy page: what we collect, why, who receives it and how long we keep it. Update it before adding analytics, forms, a newsletter or any new outside service |
 | `assets/css/style.css` | Verdict design system styles. Colours, typography and radii are tokens at `:root` |
-| `assets/js/main.js` | Scroll reveals, typing effects, navigation state, interactive method diagram |
+| `assets/js/blocks.js` | The moving blue squares (canvas). One still frame under `prefers-reduced-motion` |
+| `assets/js/main.js` | Mobile menu, active section in the menu, footer year |
 | `assets/fonts/` | Switzer in four weights, unmodified from Fontshare (ITF Free Font License, which allows hosting on our own website; no subsetting or converting) |
 | `assets/img/logo/` | Official Botanical-Node K SVG tiles, standalone marks and horizontal lockups. The name is drawn in Switzer as shapes, so the files need no font |
 | `favicon.*`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest` | Complete official favicon & PWA icon kit |
@@ -30,7 +31,7 @@ Works as-is on GitHub Pages, Netlify, Cloudflare Pages or any static host. Put C
 
 - **Palette:** Optical White `#FFFFFF` (45%), Technical Grid `#F5F6F8` (20%), Hairline Rule `#DCE0E8`, Carbon Ink `#0B0E14` (20%), Cool Graphite `#525A69`, Official Verification Cobalt `#1D4BFD` (5% on light; `#7CA0FF` on dark), Pass Emerald `#0E8A5F` (1% binary verified/pass status).
 - **Type:** *Switzer* (400–700, tabular numerals) for everything, served from `assets/fonts/`.
-- **Motion:** reveals on scroll, slow hero drift, interactive outside-in method diagram. Everything is disabled under `prefers-reduced-motion`.
+- **Motion:** slow drift of the blue squares (`assets/js/blocks.js`), paused off screen. Still under `prefers-reduced-motion`.
 
 ## Before January 2027 launch
 

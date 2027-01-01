@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy · Kalaread Consulting</title>
   <meta name="description" content="What Kalaread Consulting collects about you, why we need it, who else receives it and how long we keep it.">
   <meta name="theme-color" content="#FFFFFF">
@@ -13,47 +13,41 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="nav" data-nav>
   <div class="nav__inner">
-    <div class="nav__left">
-      <a class="nav__brand" href="/" aria-label="Kalaread, home">
-        <img src="assets/img/logo/kalaread-short-light.svg" height="28" alt="Kalaread">
-      </a>
-    </div>
+    <a class="nav__brand" href="/" aria-label="Kalaread, home">
+      <img src="assets/img/logo/kalaread-short-light.svg" height="22" alt="Kalaread">
+    </a>
 
-    <nav class="nav__links" aria-label="Primary" data-nav-menu>
-      <a href="/#test-48h">External Test</a>
-      <a href="/#architecture">Services</a>
-      <a href="/#self-check">Self-Check</a>
+    <nav class="nav__links" id="primary-nav" aria-label="Primary" data-nav-menu>
+      <a href="/#services">Services</a>
+      <a href="/#proof">Proof</a>
       <a href="/#partners">Partners</a>
+      <a class="nav__cta" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Book a First Call <span class="arr arr--r" aria-hidden="true">→</span></a>
     </nav>
 
-    <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="https://cal.com/kalaread-consulting" target="_blank" rel="noopener">Request the Test</a>
-      <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
-        <span></span><span></span>
-      </button>
-    </div>
+    <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
-<main>
+<div class="page-frame">
+<main id="main">
 
-  <section class="section" aria-labelledby="privacy-title">
+  <section class="legal" aria-labelledby="privacy-title">
     <div class="container">
-      <div class="sec-bar">
-        <span>Privacy</span>
-        <span>Last updated: 28 December 2026</span>
-      </div>
-
-      <div class="sec-intro">
-        <h1 id="privacy-title">How we use <span class="hl">your data</span>.</h1>
-        <p>What we collect, why we need it, who else receives it and how long we keep it.</p>
-      </div>
+      <p class="eyebrow">Privacy</p>
+      <h1 id="privacy-title">How we use your data<span class="hl">.</span></h1>
+      <p class="legal__intro">What we collect, why we need it, who else receives it and how long we keep it.</p>
+      <p class="legal__date">Last updated: 1 January 2027</p>
 
       <div class="legal-short">
         <h2>In short</h2>
@@ -77,7 +71,7 @@
       <div class="legal-row">
         <h2>When you visit this website</h2>
         <div>
-          <p>The website sets no cookies and stores nothing in your browser. The self-check runs on your own device, so we never see your answers.</p>
+          <p>The website sets no cookies and stores nothing in your browser.</p>
           <p>GitHub hosts the website and records visitors' IP addresses for security. An IP address is the number that identifies your internet connection. Your browser contacts no other company when you open our pages.</p>
           <p class="legal-basis">Legal basis: our legitimate interest in running a secure website that works (Art. 6(1)(f) GDPR).</p>
         </div>
@@ -192,18 +186,17 @@
     </div>
   </section>
 
-  <section class="closing closing--slim">
-    <div class="container">
-      <footer class="ftr-line">
-        <img src="assets/img/logo/kalaread-short-dark.svg" height="24" alt="Kalaread">
-        <span>Kalaread Consulting · Europe</span>
-        <span><a href="privacy.html" aria-current="page">Privacy</a> · kalaread.com · © <span data-year>2026</span></span>
-      </footer>
-    </div>
-  </section>
-
 </main>
+</div>
 
-<script src="assets/js/main.js?v=5" defer></script>
+<footer class="footer">
+  <div class="container footer__inner">
+    <img src="assets/img/logo/kalaread-short-light.svg" height="20" alt="Kalaread">
+    <span>Kalaread Consulting · Europe</span>
+    <span><a href="privacy.html" aria-current="page">Privacy</a> · kalaread.com · © <span data-year>2026</span></span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
